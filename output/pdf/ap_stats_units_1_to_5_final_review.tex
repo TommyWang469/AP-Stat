@@ -14,23 +14,25 @@
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
 \renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{5pt}
 \raggedbottom\raggedright\color{ink}
-\newcommand{\pagehead}[3]{\phantomsection\pdfbookmark[1]{#2}{#1}\hypertarget{#1}{}{\sffamily\bfseries\small\color{teal}#3\par}\vspace{4pt}{\sffamily\bfseries\fontsize{25}{29}\selectfont #2\par}\vspace{3pt}{\color{rulecolor}\hrule height 1pt}\vspace{7pt}}
+\newcommand{\pagehead}[3]{\phantomsection\pdfbookmark[1]{#2}{#1}\hypertarget{#1}{}\label{page:#1}{\sffamily\bfseries\small\color{teal}#3\par}\vspace{4pt}{\sffamily\bfseries\fontsize{25}{29}\selectfont #2\par}\vspace{3pt}{\color{rulecolor}\hrule height 1pt}\vspace{7pt}}
 \newcommand{\sub}[1]{\par\vspace{7pt}{\sffamily\bfseries\large\color{teal}#1\par}\vspace{1pt}}
 \newcommand{\callout}[2]{\par\vspace{5pt}\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright{\sffamily\bfseries\color{teal}#1}\par\smallskip #2}}\endgroup\par}
 \newcommand{\q}[2]{\par\vspace{8pt}{\sffamily\bfseries\color{teal}#1\par}\vspace{1pt}#2\par}
 \newcommand{\work}{\par\vspace{30pt}{\color{rulecolor}\hrule}\vspace{8pt}}
 \newcommand{\dest}[2]{\hyperlink{#1}{#2}}
+\newcommand{\pg}[1]{\pageref*{page:#1}}
+\newcommand{\pagerange}[2]{\dest{#1}{\pg{#1}–\pg{#2}}}
 \begin{document}
 \pagehead{start}{Final exam study guide}{AP STATISTICS \quad / \quad UNITS 1–5}
 \textbf{Start with a question.} What does one value represent? A student's score, the number who passed, and the mean score of a sample all call for different calculations. Use this page to find the method you need.
 \sub{Find your topic}
 \begin{tabularx}{\linewidth}{@{}lXr@{}}\toprule
 \textbf{Unit} & \textbf{What you should be able to do} & \textbf{Pages}\\\midrule
-1 & Describe data, compare distributions, use quartiles and $z$-scores. & \dest{u1}{2–3}\\
-2 & Choose a sampling or experimental design and defend a conclusion. & \dest{u2}{4–5}\\
-3 & Calculate probabilities from tables and trees. Interpret a simulation. & \dest{u3}{6–7}\\
-4 & Find probabilities for a random variable using a table, a normal curve, or a binomial model. & \dest{u4}{8–10}\\
-5 & Describe how a proportion, mean, or difference varies across samples. & \dest{u5}{11–12}\\\bottomrule
+1 & Describe data, compare distributions, use quartiles and $z$-scores. & \pagerange{cat}{u1b}\\
+2 & Choose a sampling or experimental design and defend a conclusion. & \pagerange{u2}{u2b}\\
+3 & Calculate probabilities from tables and trees. Interpret a simulation. & \pagerange{u3}{u3b}\\
+4 & Find probabilities for a random variable using a table, a normal curve, or a binomial model. & \pagerange{u4}{u4bin}\\
+5 & Describe how a proportion, mean, or difference varies across samples. & \pagerange{u5}{u5diff}\\\bottomrule
 \end{tabularx}
 \sub{One prompt, three different quantities}
 Suppose 40\% of a large population would vote yes. You choose 100 people at random. Circle what the question actually asks for.
@@ -40,18 +42,68 @@ One person's vote & Will this person vote yes? & $P(\text{yes})=0.40$.\\
 Count $X$ & How many will vote yes? & Binomial count. Center $np=40$ people.\\
 Proportion $\hat p$ & What fraction will vote yes? & $\hat p=X/100$. Center $p=0.40$.\\\bottomrule
 \end{tabularx}
-\callout{A way to use this before the final}{Try the ten mixed problems on \dest{practice}{pages 13–14} before reading the key. For each miss, write down the decision that changed the answer, then redo the problem from a blank page. Worked answers on \dest{answers}{pages 15–16} point back to the relevant lesson.}
+\callout{A way to use this before the final}{Try the thirteen practice problems on pages \pagerange{practice}{graphquiz} before reading the key. For each miss, write down the decision that changed the answer, then redo the problem from a blank page. Worked answers on pages \pagerange{answers}{graphkey} point back to the relevant lesson.}
 {\small\color{muted}Class sources include our earlier study guides for 1.1–1.8, 2.1–2.9, and 3.1–3.6, plus your notes for 4.1–4.8 (including 4.4B) and 5.1–5.7. The mixed practice is new.}
+\newpage
+\pagehead{cat}{Read a bar graph and a mosaic plot}{UNIT 1 \quad / \quad CATEGORICAL DATA}
+In this example, 40 students report how they get to school. Each student supplies two labels: grade and commute type. Start with the counts.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+& Bus & Walk & Total\\\midrule
+Juniors & 21 & 9 & 30\\
+Seniors & 4 & 6 & 10\\\midrule
+Total & 25 & 15 & 40\\\bottomrule
+\end{tabular}\end{center}
+\sub{Bar graph \enspace How many students use each commute type?}
+\begin{minipage}[c]{.46\linewidth}\centering
+\begin{tikzpicture}[x=.85in,y=.031in,font=\sffamily\small]
+\foreach \v in {0,10,20,30}{\draw[rulecolor] (0,\v)--(2.5,\v);\node[left] at (0,\v){\v};}
+\node[anchor=west] at (0,35){Students};
+\foreach \x/\v/\mode in {.70/25/Bus,1.85/15/Walk}{
+\fill[teal] (\x-.31,0) rectangle (\x+.31,\v);
+\node[above] at (\x,\v){\v};\node[below] at (\x,0){\mode};}
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}
+Read \textbf{height} from zero. The bus bar reaches 25 students. For relative frequency, divide by all 40 students: $25/40=62.5\%$ take the bus. This graph combines the two grades.
+\end{minipage}
+\sub{Segmented bars and mosaic \enspace Does walking vary by grade?}
+\begin{center}\begin{tikzpicture}[x=1in,y=1.14in,font=\sffamily\small]
+\foreach \dx/\titletext in {0/Segmented bars,3.12/Mosaic plot}{
+\node[font=\sffamily\bfseries\small] at (\dx+1.08,1.24){\titletext};
+\foreach \v/\pct in {0/0,.5/50,1/100}{\node[left,font=\sffamily\scriptsize] at (\dx,\v){\pct\%};}}
+\foreach \leftedge/\rightedge/\split/\grade in {.08/.99/.3/Juniors,1.16/2.07/.6/Seniors,3.13/4.72/.3/Juniors,4.72/5.25/.6/Seniors}{
+\fill[teal] (\leftedge,0) rectangle (\rightedge,\split);
+\fill[pale] (\leftedge,\split) rectangle (\rightedge,1);
+\draw[muted] (\leftedge,0) rectangle (\rightedge,1);
+\node[text=white,font=\sffamily\scriptsize] at ({(\leftedge+\rightedge)/2},{\split/2}){Walk};
+\node[font=\sffamily\scriptsize] at ({(\leftedge+\rightedge)/2},{(1+\split)/2}){Bus};
+\node[below,font=\sffamily\scriptsize] at ({(\leftedge+\rightedge)/2},0){\grade};}
+\end{tikzpicture}\end{center}
+\textbf{Height answers “within this grade.”} Read the dark segment from the bottom. Among juniors, $9/30=30\%$ walk. Among seniors, $6/10=60\%$ walk. Walking is twice as common among seniors, even though more juniors walk (9 vs. 6).
+\par\textbf{Width answers “how large is the group?”} The segmented bars have equal widths. The mosaic gives juniors $30/40=75\%$ of the width and seniors $10/40=25\%$.
+\callout{Area answers “out of everyone”}{The lower-right tile represents senior walkers. Its width times height is $0.25(0.60)=0.15$. That tile covers 15\% of the mosaic because 6 of all 40 students are senior walkers.}
 \newpage
 \pagehead{u1}{Read a distribution}{UNIT 1 \quad / \quad LESSONS 1.1–1.6}
 \textbf{Identify the individual first.} If each row describes a student, the individuals are students. Commute type is categorical. Commute time in minutes is quantitative. A student ID is a label even though it uses digits.
-\sub{Match the display to the question}
-\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
-\textbf{Data} & \textbf{How to read them}\\\midrule
-One categorical variable & Use a bar graph for counts or percentages. Relative frequency is the category count divided by the total.\\
-Two categorical variables & Use a two-way table, segmented bars, or a mosaic plot. Compare percentages within each group. In a mosaic plot, tile area represents joint proportion.\\
-One quantitative variable & Dotplots keep individual values. Histograms group observations into intervals. Boxplots show quartiles, median, whiskers, and possible outliers.\\\bottomrule
-\end{tabularx}
+\sub{Read the same nine commutes two ways}
+\begin{center}\begin{tikzpicture}[font=\sffamily\scriptsize]
+\begin{scope}[x=.090in,y=.24in]
+\node[anchor=west,font=\sffamily\bfseries\small] at (4,4.46){Dotplot};
+\draw[muted] (5,0)--(34,0);
+\foreach \t in {5,10,15,20,25,30}{\draw (\t,0)--(\t,-.17) node[below]{\t};}
+\foreach \t in {8,9,10,11,12,13,14,15,30}{\fill[teal] (\t,.28) circle (2.2pt);}
+\node at (19,-1.5){Commute time (minutes)};
+\end{scope}
+\begin{scope}[shift={(3.75in,0)},x=.080in,y=.16in]
+\node[anchor=west,font=\sffamily\bfseries\small] at (3,6.7){Histogram};
+\foreach \l/\h in {5/2,10/5,15/1,20/0,25/0,30/1}{\draw[teal,fill=teal!26] (\l,0) rectangle (\l+5,\h);}
+\draw[muted] (5,5.4)--(5,0)--(35,0);
+\foreach \h in {0,2,4}{\node[left] at (5,\h){\h};}
+\node[rotate=90] at (.6,2.6){Students};
+\foreach \t in {5,10,...,35}{\draw (\t,0)--(\t,-.16) node[below]{\t};}
+\node at (20,-2.2){Commute time (minutes)};
+\end{scope}\end{tikzpicture}\end{center}
+Each dot is one student. In the histogram, each bar counts a five-minute interval: the bar from 10 up to 15 contains five students (10, 11, 12, 13, 14). A time of exactly 15 goes in the next bin. Both displays show the gap before 30 minutes. Adding bin counts locates the interval containing a quartile.
 \sub{Describe or compare with SOCV}
 \textbf{Shape.} Count peaks and look for a longer tail. A right-skewed distribution has a long tail toward larger values. \textbf{Outliers.} Give the values or say whether any stand out. \textbf{Center.} Give a typical value. \textbf{Variability.} Quantify spread and include units. For a comparison, refer to both groups in the same sentence.
 \textbf{Choose your summary.} For skew or outliers, use the median and IQR because they resist extreme values. For roughly symmetric data without strong outliers, use the mean and SD. The mean is $\sum x_i/n$. Sample SD is $\sqrt{\sum(x_i-\bar x)^2/(n-1)}$, in the original units.
@@ -72,7 +124,6 @@ The 30-minute commute falls above 22. A modified boxplot marks 30 separately, wi
 \node[above] at (30,1.05){outlier};
 \node[below] at (19,-.65){Commute time (minutes)};
 \end{tikzpicture}\end{center}
-\callout{When a graph gives intervals}{In a histogram, add bin counts until you reach the 25th or 75th percentile. You can identify the bin that holds each quartile. Exact quartiles generally require the individual values.}
 \newpage
 \pagehead{u1b}{Compare positions and change units}{UNIT 1 \quad / \quad LESSONS 1.6–1.8}
 \sub{Three ways to describe the same score}
@@ -106,6 +157,17 @@ Cluster sample & Randomly select some whole groups, such as classrooms, and surv
 Systematic sample & Choose a random starting position among the first $k$ on a list, then take every $k$th person. Check for a repeating pattern that matches the interval.\\\bottomrule
 \end{tabularx}
 \textbf{Restaurant example from the earlier guide.} To select 20 employees proportionally from 120 hourly staff and 30 managers, choose $(120/150)20=16$ hourly staff and $(30/150)20=4$ managers. Use separate random draws within the two lists.
+\begin{center}\begin{tikzpicture}[x=.25in,y=.23in,font=\sffamily\scriptsize]
+\foreach \shiftx/\titletext in {0/Stratified,13/Cluster}{
+\begin{scope}[shift={(\shiftx,0)}]
+\node[anchor=west,font=\sffamily\bfseries\small] at (-.4,2.9){\titletext};
+\foreach \g in {0,1,2}{\draw[rulecolor,rounded corners=2pt] (3.5*\g-.45,-.5) rectangle (3.5*\g+1.5,1.55);
+\foreach \a in {0,1}{\foreach \b in {0,1}{\draw[muted] (3.5*\g+\a,\b) circle (2.7pt);}}}
+\end{scope}}
+\foreach \a/\b in {0/1,4.5/0,7/0}{\fill[teal] (\a,\b) circle (2.7pt);}
+\foreach \a in {16.5,17.5}{\foreach \b in {0,1}{\fill[teal] (\a,\b) circle (2.7pt);}}
+\end{tikzpicture}\end{center}
+{\small Each box is a group. Filled dots are selected students. On the left, one student is chosen at random per group. On the right, one group is chosen at random and everyone in it is surveyed.}
 \sub{Explain how the estimate gets pushed off target}
 \textbf{Undercoverage} leaves a group poorly represented in the sampling process. \textbf{Nonresponse} occurs when selected people do not answer. \textbf{Voluntary response} lets people opt in. A \textbf{convenience sample} selects whoever is easy to reach. \textbf{Response bias} changes the answers people give, for example through leading wording.
 \callout{Worked bias explanation}{A student surveys the school parking lot about driving to school. Bus riders and walkers have little chance of selection. Since they are less likely to drive, the survey will probably overestimate the percentage of students who drive.}
@@ -133,11 +195,28 @@ No & No & Describe the observed association among the people studied.\\\bottomru
 Probability describes the long-run proportion of repetitions in which an event occurs. The \textbf{Law of Large Numbers} says the observed proportion tends to settle near the true probability as independent trials accumulate. Yesterday's streak leaves today's probability unchanged. A probability model lists possible outcomes with probabilities between 0 and 1 that sum to 1.
 \sub{From the earlier guide \enspace The AP-class table}
 Choose one of these 116 students at random. Let $A$ mean the student takes an AP class and $Y$ mean the student procrastinates often.
-\begin{center}\begin{tabular}{@{}lrrr@{}}\toprule
+\par\smallskip
+\begin{minipage}[c]{.40\linewidth}\centering
+\begin{tabular}{@{}lrrr@{}}\toprule
  & AP & No AP & Total\\\midrule
 Often & 58 & 24 & 82\\
 Less often & 12 & 22 & 34\\\midrule
-Total & 70 & 46 & 116\\\bottomrule\end{tabular}\end{center}
+Total & 70 & 46 & 116\\\bottomrule\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{.57\linewidth}\centering
+\begin{tikzpicture}[x=.80in,y=.68in,font=\sffamily\small]
+\draw[rulecolor](-1.4,-.8) rectangle (2.95,.92);
+\draw[teal,thick] (-.24,0) ellipse (.93 and .62);
+\draw[muted,thick] (.78,0) ellipse (.93 and .62);
+\node at (-.65,0){12};\node at (.27,0){58};\node at (1.22,0){24};
+\node at (-.46,.76){AP};\node at (1.02,.76){Often};
+\node[align=center] at (2.25,0){Neither\\22};
+\end{tikzpicture}
+\end{minipage}
+\par\medskip
+The 58 in the overlap belong to both circles. For “AP or often,” add the regions inside the circles: $12+58+24=94$ students.
+\par\smallskip
+
 \begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
 \textbf{Question wording} & \textbf{Translate it}\\\midrule
 Both $A$ and $Y$ & Use the overlap. $P(A\cap Y)=58/116=0.500$.\\
@@ -230,6 +309,14 @@ Assume five independent kicks with a 0.70 chance of scoring on each. There are f
  P(X=4)=\binom54(0.70)^4(0.30)=0.36015.
 \]
 “At least four” also includes five: $P(X\ge4)=0.36015+0.70^5=0.52822$. Over many five-kick sets, the mean is 3.5 goals per set. The SD is about 1.02 goals.
+\begin{center}\begin{tikzpicture}[x=.50in,y=1.58in,font=\sffamily\scriptsize]
+\foreach \h/\lab in {0/0,.2/0.2,.4/0.4}{\draw[rulecolor](-.5,\h)--(5.5,\h);\node[left] at (-.5,\h){\lab};}
+\foreach \k/\prob/\shade in {0/.00243/teal!25,1/.02835/teal!25,2/.13230/teal!25,3/.30870/teal!25,4/.36015/teal,5/.16807/teal}{
+\draw[teal,fill=\shade] (\k-.25,0) rectangle (\k+.25,\prob);\node[below] at (\k,0){\k};}
+\node[anchor=east] at (-1,.21){Probability};
+\node[anchor=west,align=left] at (5.8,.22){Dark bars\\4 or 5 goals};
+\node at (2.5,-.23){Goals in five kicks};
+\end{tikzpicture}\end{center}
 \sub{Translate the cutoff before using your calculator}
 \begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
 \textbf{Event} & \textbf{TI-style calculation}\\\midrule
@@ -261,6 +348,37 @@ A bag of 1,000 candies is 40\% orange. Choose 50 at random. The sample is 5\% of
 Suppose individual bottle fills are normal with mean 500 mL and SD 12 mL. For 36 independent bottles, the mean fill has SD $12/\sqrt{36}=2$ mL. Thus $P(\bar X<497)=P(Z<(497-500)/2)=0.0668$. For \emph{one bottle}, the denominator would be 12 mL.
 \callout{What the Central Limit Theorem changes}{As sample size grows, the distribution of sample means approaches a normal shape under the usual independent-sampling conditions with finite variance. The measurements in the population keep their original shape.}
 \newpage
+\pagehead{samplegraph}{What does one dot stand for?}{UNIT 5 \quad / \quad SAMPLING DISTRIBUTIONS}
+\sub{Build a sampling distribution you can see in full}
+Four students read for 10, 20, 30, and 40 minutes. Pick two different students at random. There are six equally likely pairs. The pairs $(10,40)$ and $(20,30)$ each have a mean of 25, so two different samples land at the same place on the right.
+\begin{center}\begin{tikzpicture}[x=.057in,y=.27in,font=\sffamily\scriptsize]
+\foreach \shiftx/\head in {0/Individual students,56/Means of all six pairs}{
+\begin{scope}[shift={(\shiftx,0)}]
+\node[font=\sffamily\bfseries\small] at (25,3.2){\head};
+\draw[muted](7,0)--(43,0);
+\foreach \t in {10,15,...,40}{\draw (\t,0)--(\t,-.16) node[below]{\t};}
+\node at (25,-1.5){Minutes};
+\end{scope}}
+\foreach \t in {10,20,30,40}{\fill[teal] (\t,.52) circle (3pt);}
+\foreach \t in {15,20,25,30,35}{\fill[teal] (56+\t,.52) circle (3pt);}
+\fill[teal] (81,1.25) circle (3pt);
+\end{tikzpicture}\end{center}
+On the left, one dot is one student's reading time. On the right, one dot is the mean of one pair. Read a probability by counting pairs: $P(\bar X=25)=2/6$. Both graphs center at 25 minutes. The pair means span 15 to 35 minutes, a narrower range than the individual times.
+\sub{How sample size changes the curve}
+Return to the bottle fills with population mean 500 mL and SD 12 mL. Imagine repeated independent samples of either 9 or 36 bottles from this normal population. Plot each sample's mean on the same horizontal scale.
+\begin{center}\begin{tikzpicture}[x=.21in,y=6.5in,font=\sffamily\scriptsize]
+\foreach \v/\lab in {0/0,.1/.10,.2/.20}{\draw[rulecolor](-12,\v)--(12,\v);\node[left] at (-12,\v){\lab};}
+\node[rotate=90] at (-15,.1){Density (per mL)};
+\draw[muted,thick,dashed] plot[domain=-12:12,samples=121] (\x,{.0997356*exp(-\x*\x/32)});
+\draw[teal,very thick] plot[domain=-12:12,samples=121] (\x,{.1994711*exp(-\x*\x/8)});
+\foreach \v/\lab in {-12/488,-8/492,-4/496,0/500,4/504,8/508,12/512}{\draw (\v,0)--(\v,-.004) node[below]{\lab};}
+\node[anchor=west,text=teal] at (3,.17){Solid: $n=36$};
+\node[anchor=west,text=muted] at (5,.083){Dashed: $n=9$};
+\node at (0,-.048){Sample mean fill (mL)};
+\end{tikzpicture}\end{center}
+For 9 bottles, $\sigma_{\bar X}=12/\sqrt9=4$ mL. For 36 bottles, it is $12/\sqrt{36}=2$ mL. Quadrupling the sample size halves the typical distance from 500. Both curves enclose total area 1, so the narrower curve has a higher peak.
+\callout{Read the graph before calculating}{Which sample size is more likely to give a mean above 504 mL? For $n=9$, 504 is one SD above the center (right-tail area about 16\%). For $n=36$, it is two SDs above (about 2.3\%).}
+\newpage
 \pagehead{u5diff}{Compare two independent samples}{UNIT 5 \quad / \quad LESSONS 5.4 AND 5.7}
 Write the subtraction order first. A positive value of “A minus B” means A's statistic is larger. The center follows that order. The two variance terms add because the two samples are independent.
 \begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
@@ -285,7 +403,7 @@ EK's sample is large enough for the class CLT guideline. Rival's population is a
 \callout{Check the design before using these formulas}{If the same students take two tests, their scores are paired. Compute each student's difference and analyze those differences as one quantitative sample.}
 \newpage
 \pagehead{practice}{Mixed practice}{SELF-TEST \quad / \quad QUESTIONS 1–5}
-Try these without your notes. Write the setup and include units. Answers begin on page 15.
+Try these without your notes. Write the setup and include units. Answers begin on page \dest{answers}{\pg{answers}}.
 \q{1 \enspace Two sections of the same class}{Section A's quiz scores have median 78 and quartiles 72 and 84. Section B's have median 83 and quartiles 80 and 86. Compare their centers and spreads. A student in A earned 98. Is that a high outlier by the 1.5 IQR rule?}
 \work
 \q{2 \enspace Choosing students}{A school has 600 juniors and 400 seniors. Design a proportionally stratified random sample of 50 from these grades. A counselor suggests posting an open survey link instead. Explain one way that change could bias a survey of college-application stress.}
@@ -310,22 +428,72 @@ For each problem, define the random variable or statistic before you choose a fo
 \q{10 \enspace A bus rider's wait}{A rider's waiting time is uniform from 0 to 12 minutes. Find the chance a wait exceeds 9 minutes. For two independent mornings, find the chance at least one wait exceeds 9 minutes. If a wait of 9 minutes is reported in seconds, what happens to its $z$-score?}
 \work
 \newpage
+\pagehead{graphquiz}{Read the graphs}{SELF-TEST \quad / \quad QUESTIONS 11–13}
+\sub{A mosaic of 60 students}
+Students in two grades chose an activity day or a field trip. Read the percentage scale vertically and the grade's share of all students horizontally.
+\begin{center}\begin{tikzpicture}[x=.053in,y=1.35in,font=\sffamily\small]
+\foreach \v/\pct in {0/0,.25/25,.5/50,.75/75,1/100}{\draw (-1,\v)--(0,\v);\node[left] at (-1,\v){\pct\%};}
+\foreach \leftedge/\rightedge/\split/\name in {0/60/.25/Grade A,60/100/.75/Grade B}{
+\fill[teal] (\leftedge,0) rectangle (\rightedge,\split);
+\fill[pale] (\leftedge,\split) rectangle (\rightedge,1);
+\draw[muted] (\leftedge,0) rectangle (\rightedge,1);
+\node[text=white] at ({(\leftedge+\rightedge)/2},{\split/2}){Field trip};
+\node at ({(\leftedge+\rightedge)/2},{(\split+1)/2}){Activity day};
+\node[above] at ({(\leftedge+\rightedge)/2},1){\name};}
+\foreach \v in {0,60,100}{\draw (\v,0)--(\v,-.035) node[below]{\v\%};}
+\node at (50,-.37){Cumulative share of all students};
+\end{tikzpicture}\end{center}
+\q{11 \enspace Within one grade}{What percentage of Grade B chose the field trip? What percentage of \emph{all 60 students} are in Grade B and chose the field trip? Explain which dimensions you used.}
+\work
+\q{12 \enspace Turn the mosaic into a bar graph}{Find the counts for a two-bar graph of field trip versus activity day across both grades. Which bar is taller?}
+\work
+\sub{A histogram of 12 bus waits}
+\begin{center}\begin{tikzpicture}[x=.21in,y=.14in,font=\sffamily\scriptsize]
+\foreach \l/\h in {0/2,5/6,10/3,15/1}{\draw[teal,fill=teal!25] (\l,0) rectangle (\l+5,\h);}
+\draw[muted] (0,6.4)--(0,0)--(20,0);
+\foreach \h in {0,2,4,6}{\node[left] at (0,\h){\h};}
+\node[rotate=90] at (-2.5,3){Waits};
+\foreach \t in {0,5,...,20}{\draw (\t,0)--(\t,-.2) node[below]{\t};}
+\node at (10,-2.2){Wait time (minutes)};
+\end{tikzpicture}\end{center}
+\q{13 \enspace Read intervals}{Each bin includes its left endpoint and excludes its right. How many waits lasted at least 10 minutes? In which bin is the median? Explain what the graph lets you say about its exact value.}
+\newpage
 \pagehead{answers}{Worked answers}{CHECK YOUR WORK \quad / \quad QUESTIONS 1–5}
-\q{1 \enspace Compare both groups \hfill \dest{u1}{Review p. 2}}{Section B typically scored higher (median 83 vs. 78 points). Its middle half was less spread out (IQR $86-80=6$ vs. $84-72=12$ points). A's upper fence is $84+1.5(12)=102$. The score 98 is below 102, so it falls within the upper fence.}
-\q{2 \enspace Take a random sample within each grade \hfill \dest{u2}{Review p. 4}}{Juniors make up 60\% of the population and seniors 40\%. Assign IDs by grade and use a random number generator to choose 30 distinct juniors and 20 distinct seniors. An open link invites voluntary response. If students who feel stressed are more likely to respond, the estimate will overstate stress.}
-\q{3 \enspace Connect the tail to the design \hfill \dest{u2b}{Review pp. 5, 7}}{Assuming study conditions have no effect, the estimated chance of a mean difference of 6 points or more favoring silence is $8/1000=0.008$. At a 5\% cutoff, that is convincing evidence that studying in silence improved scores for these volunteers under the study conditions. Random assignment supports the causal claim. Volunteering limits generalization to the wider student population.}
-\q{4 \enspace Read the denominator \hfill \dest{u3}{Review p. 6}}{$P(\text{bike or club})=(30+20-12)/80=38/80=0.475$. Within the club, $P(\text{bike}\mid\text{club})=12/20=0.60$. Overall, $P(\text{bike})=30/80=0.375$. Knowing a student belongs to the club changes the chance they bike, so these events are dependent.}
-\q{5 \enspace Use the lower tail for faster times \hfill \dest{u4normal}{Review p. 9}}{(a) $z=(48-52)/4=-1$. The standard normal area below $-1$ is about 0.1587. About 15.9\% finish in under 48 minutes.}
+\q{1 \enspace Compare both groups \hfill \dest{u1}{Review p. \pg{u1}}}{Section B typically scored higher (median 83 vs. 78 points). Its middle half was less spread out (IQR $86-80=6$ vs. $84-72=12$ points). A's upper fence is $84+1.5(12)=102$. The score 98 is below 102, so it falls within the upper fence.}
+\q{2 \enspace Take a random sample within each grade \hfill \dest{u2}{Review p. \pg{u2}}}{Juniors make up 60\% of the population and seniors 40\%. Assign IDs by grade and use a random number generator to choose 30 distinct juniors and 20 distinct seniors. An open link invites voluntary response. If students who feel stressed are more likely to respond, the estimate will overstate stress.}
+\q{3 \enspace Connect the tail to the design \hfill Review pp. \dest{u2b}{\pg{u2b}}, \dest{u3b}{\pg{u3b}}}{Assuming study conditions have no effect, the estimated chance of a mean difference of 6 points or more favoring silence is $8/1000=0.008$. At a 5\% cutoff, that is convincing evidence that studying in silence improved scores for these volunteers under the study conditions. Random assignment supports the causal claim. Volunteering limits generalization to the wider student population.}
+\q{4 \enspace Read the denominator \hfill \dest{u3}{Review p. \pg{u3}}}{$P(\text{bike or club})=(30+20-12)/80=38/80=0.475$. Within the club, $P(\text{bike}\mid\text{club})=12/20=0.60$. Overall, $P(\text{bike})=30/80=0.375$. Knowing a student belongs to the club changes the chance they bike, so these events are dependent.}
+\q{5 \enspace Use the lower tail for faster times \hfill \dest{u4normal}{Review p. \pg{u4normal}}}{(a) $z=(48-52)/4=-1$. The standard normal area below $-1$ is about 0.1587. About 15.9\% finish in under 48 minutes.}
 (b) A smaller time is faster, so use a \textbf{left-tail area of 0.10}. Its $z$-score is about $-1.2816$. The time cutoff is $52+4(-1.2816)=46.87$ minutes. About 10\% of runners finish at or below it.
 \callout{Two quick ways to catch a wrong answer}{For question 4, “given club” narrows the denominator to 20. For question 5, the fastest 10\% must have a cutoff below the mean. Use these checks before looking at your calculator output.}
 \newpage
 \pagehead{answers2}{Worked answers}{CHECK YOUR WORK \quad / \quad QUESTIONS 6–10}
-\q{6 \enspace Count the successful shots \hfill \dest{u4bin}{Review p. 10}}{Let $X$ count makes. The six trials are binary, independent, and have the same $p=0.75$, so $X$ is binomial. $P(X\ge5)=\binom65(.75)^5(.25)+(.75)^6\approx0.5339$. Mean $=6(.75)=4.5$ makes. SD $=\sqrt{6(.75)(.25)}\approx1.06$ makes.}
-\q{7 \enspace Decide which times vary independently \hfill \dest{u4}{Review p. 8}}{Let $D=T_1-T_2$. Its mean is $18-14=4$ minutes. Independence gives SD $=\sqrt{3^2+4^2}=5$ minutes. For $2T_1$, both copies are the same time, so its SD is $2(3)=6$ minutes.}
-\q{8 \enspace Use the SD of the sample mean \hfill \dest{u5}{Review p. 11}}{The sample is random, $64\le0.10(5000)$, and $n=64$ supports an approximately normal sampling distribution by the CLT. Its center is 72 points and its SD is $12/\sqrt{64}=1.5$ points.}
+\q{6 \enspace Count the successful shots \hfill \dest{u4bin}{Review p. \pg{u4bin}}}{Let $X$ count makes. The six trials are binary, independent, and have the same $p=0.75$, so $X$ is binomial. $P(X\ge5)=\binom65(.75)^5(.25)+(.75)^6\approx0.5339$. Mean $=6(.75)=4.5$ makes. SD $=\sqrt{6(.75)(.25)}\approx1.06$ makes.}
+\q{7 \enspace Decide which times vary independently \hfill \dest{u4}{Review p. \pg{u4}}}{Let $D=T_1-T_2$. Its mean is $18-14=4$ minutes. Independence gives SD $=\sqrt{3^2+4^2}=5$ minutes. For $2T_1$, both copies are the same time, so its SD is $2(3)=6$ minutes.}
+\q{8 \enspace Use the SD of the sample mean \hfill \dest{u5}{Review p. \pg{u5}}}{The sample is random, $64\le0.10(5000)$, and $n=64$ supports an approximately normal sampling distribution by the CLT. Its center is 72 points and its SD is $12/\sqrt{64}=1.5$ points.}
 $P(\bar X>75)\approx P(Z>(75-72)/1.5)=P(Z>2)\approx0.0228$. About 2.3\% of such samples have a mean above 75. One student's score follows the skewed population distribution. Its mean and SD alone do not determine the area above 75.
-\q{9 \enspace Keep the subtraction order \hfill \dest{u5diff}{Review p. 12}}{Let $D=\hat p_A-\hat p_B$. Independent random samples satisfy the 10\% condition in each school. The four expected counts are 60, 40, 50, and 50, so the shape is approximately normal. Center $=0.60-0.50=0.10$. SD $=\sqrt{.6(.4)/100+.5(.5)/100}=0.07$.}
+\q{9 \enspace Keep the subtraction order \hfill \dest{u5diff}{Review p. \pg{u5diff}}}{Let $D=\hat p_A-\hat p_B$. Independent random samples satisfy the 10\% condition in each school. The four expected counts are 60, 40, 50, and 50, so the shape is approximately normal. Center $=0.60-0.50=0.10$. SD $=\sqrt{.6(.4)/100+.5(.5)/100}=0.07$.}
 B is higher when $D<0$. The normal model gives $P(D<0)\approx P(Z<(0-0.10)/0.07)\approx0.0766$. The 0.10 center represents a 10-percentage-point difference.
-\q{10 \enspace Combine a uniform area and a complement \hfill \dest{u4}{Review pp. 3, 7–8}}{One wait exceeds 9 minutes with probability $(12-9)/12=0.25$. Over two independent mornings, $P(\text{at least one long wait})=1-(0.75)^2=0.4375$. Changing minutes to seconds multiplies the wait, mean, and SD by 60. The factors cancel in $z=(x-\mu)/\sigma$, so its standardized position stays the same.}
+\q{10 \enspace Combine a uniform area and a complement \hfill Review pp. \dest{u1b}{\pg{u1b}}, \pagerange{u3b}{u4}}{One wait exceeds 9 minutes with probability $(12-9)/12=0.25$. Over two independent mornings, $P(\text{at least one long wait})=1-(0.75)^2=0.4375$. Changing minutes to seconds multiplies the wait, mean, and SD by 60. The factors cancel in $z=(x-\mu)/\sigma$, so its standardized position stays the same.}
 \callout{One last check for free response}{Name the group or random variable. Show the method and substituted values. Finish with a sentence that uses the problem's units and answers what was asked.}
+\newpage
+\pagehead{graphkey}{Worked graph answers}{CHECK YOUR WORK \quad / \quad QUESTIONS 11–13}
+\q{11 \enspace Within Grade B and across all students}{The dark tile reaches 75\% of Grade B's height, so \textbf{75\% of Grade B} chose the trip. Grade B occupies the last 40\% of the mosaic's width. The tile's share of the whole plot is $(0.40)(0.75)=0.30$, so \textbf{30\% of all students} are in Grade B and chose the trip.}
+\q{12 \enspace Recover the counts}{There are $0.60(60)=36$ Grade A students and $0.40(60)=24$ Grade B students. The field trip got $0.25(36)=9$ votes in A and $0.75(24)=18$ votes in B. Add across grades: \textbf{27} chose the field trip. The remaining \textbf{33} chose activity day.}
+\begin{center}\begin{tikzpicture}[x=.125in,y=.48in,font=\sffamily\small]
+\foreach \v in {0,10,20,30}{\draw[rulecolor] (\v,0)--(\v,2.2); \node[below] at (\v,0){\v};}
+\foreach \v/\y/\name in {33/1.6/Activity day,27/.6/Field trip}{\fill[teal] (0,\y-.25) rectangle (\v,\y+.25);
+\node[left] at (0,\y){\name};\node[right] at (\v,\y){\v};}
+\node at (17,-.85){Students};
+\end{tikzpicture}\end{center}
+Here the bars are horizontal: read their lengths from zero. Activity day leads by 6 students. You can see that lead directly once the two grades are combined.
+\q{13 \enspace Find the observations in order}{The bins from 10 up to 15 and from 15 up to 20 contain $3+1=\mathbf{4}$ waits. For 12 observations, the median is halfway between the 6th and 7th values in sorted order.}
+\begin{center}\begin{tabular}{@{}lrr@{}}\toprule
+Minutes & Count & Positions when sorted\\\midrule
+0 up to 5 & 2 & 1–2\\
+5 up to 10 & 6 & 3–8\\
+10 up to 15 & 3 & 9–11\\
+15 up to 20 & 1 & 12\\\bottomrule
+\end{tabular}\end{center}
+Both middle observations fall from 5 up to 10 minutes, so $5\le\text{median}<10$. The histogram groups several possible times in that interval. For an exact median, you would need the two individual middle waits.
 \end{document}
