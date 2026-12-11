@@ -1,0 +1,331 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=.8in,right=.8in,top=.77in,bottom=.83in,footskip=.38in]{geometry}
+\usepackage{fontspec,amsmath,amssymb,xcolor,tabularx,booktabs,tikz,fancyhdr,hyperref}
+\IfFontExistsTF{Georgia}{\setmainfont{Georgia}}{\setmainfont{TeX Gyre Pagella}}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{TeX Gyre Heros}}
+\definecolor{ink}{HTML}{1B303A}\definecolor{teal}{HTML}{006565}
+\definecolor{pale}{HTML}{EAF4F1}\definecolor{rulecolor}{HTML}{A2C5BF}
+\definecolor{muted}{HTML}{49636A}
+\hypersetup{colorlinks=true,linkcolor=teal,pdftitle={AP Statistics Final Study Guide | Units 1–5},pdfauthor={AP Statistics study materials}}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{.35pt}
+\fancyfoot[L]{\sffamily\small\color{muted} AP Statistics \enspace / \enspace Units 1–5}
+\fancyfoot[R]{\sffamily\small\color{muted}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{5pt}
+\raggedbottom\raggedright\color{ink}
+\newcommand{\pagehead}[3]{\phantomsection\pdfbookmark[1]{#2}{#1}\hypertarget{#1}{}{\sffamily\bfseries\small\color{teal}#3\par}\vspace{4pt}{\sffamily\bfseries\fontsize{25}{29}\selectfont #2\par}\vspace{3pt}{\color{rulecolor}\hrule height 1pt}\vspace{7pt}}
+\newcommand{\sub}[1]{\par\vspace{7pt}{\sffamily\bfseries\large\color{teal}#1\par}\vspace{1pt}}
+\newcommand{\callout}[2]{\par\vspace{5pt}\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright{\sffamily\bfseries\color{teal}#1}\par\smallskip #2}}\endgroup\par}
+\newcommand{\q}[2]{\par\vspace{8pt}{\sffamily\bfseries\color{teal}#1\par}\vspace{1pt}#2\par}
+\newcommand{\work}{\par\vspace{30pt}{\color{rulecolor}\hrule}\vspace{8pt}}
+\newcommand{\dest}[2]{\hyperlink{#1}{#2}}
+\begin{document}
+\pagehead{start}{Final exam study guide}{AP STATISTICS \quad / \quad UNITS 1–5}
+\textbf{Start with a question.} What does one value represent? A student's score, the number who passed, and the mean score of a sample all call for different calculations. Use this page to find the method you need.
+\sub{Find your topic}
+\begin{tabularx}{\linewidth}{@{}lXr@{}}\toprule
+\textbf{Unit} & \textbf{What you should be able to do} & \textbf{Pages}\\\midrule
+1 & Describe data, compare distributions, use quartiles and $z$-scores. & \dest{u1}{2–3}\\
+2 & Choose a sampling or experimental design and defend a conclusion. & \dest{u2}{4–5}\\
+3 & Calculate probabilities from tables and trees. Interpret a simulation. & \dest{u3}{6–7}\\
+4 & Find probabilities for a random variable using a table, a normal curve, or a binomial model. & \dest{u4}{8–10}\\
+5 & Describe how a proportion, mean, or difference varies across samples. & \dest{u5}{11–12}\\\bottomrule
+\end{tabularx}
+\sub{One prompt, three different quantities}
+Suppose 40\% of a large population would vote yes. You choose 100 people at random. Circle what the question actually asks for.
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
+\textbf{Quantity} & \textbf{Question} & \textbf{Where to start}\\\midrule
+One person's vote & Will this person vote yes? & $P(\text{yes})=0.40$.\\
+Count $X$ & How many will vote yes? & Binomial count. Center $np=40$ people.\\
+Proportion $\hat p$ & What fraction will vote yes? & $\hat p=X/100$. Center $p=0.40$.\\\bottomrule
+\end{tabularx}
+\callout{A way to use this before the final}{Try the ten mixed problems on \dest{practice}{pages 13–14} before reading the key. For each miss, write down the decision that changed the answer, then redo the problem from a blank page. Worked answers on \dest{answers}{pages 15–16} point back to the relevant lesson.}
+{\small\color{muted}Class sources include our earlier study guides for 1.1–1.8, 2.1–2.9, and 3.1–3.6, plus your notes for 4.1–4.8 (including 4.4B) and 5.1–5.7. The mixed practice is new.}
+\newpage
+\pagehead{u1}{Read a distribution}{UNIT 1 \quad / \quad LESSONS 1.1–1.6}
+\textbf{Identify the individual first.} If each row describes a student, the individuals are students. Commute type is categorical. Commute time in minutes is quantitative. A student ID is a label even though it uses digits.
+\sub{Match the display to the question}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+\textbf{Data} & \textbf{How to read them}\\\midrule
+One categorical variable & Use a bar graph for counts or percentages. Relative frequency is the category count divided by the total.\\
+Two categorical variables & Use a two-way table, segmented bars, or a mosaic plot. Compare percentages within each group. In a mosaic plot, tile area represents joint proportion.\\
+One quantitative variable & Dotplots keep individual values. Histograms group observations into intervals. Boxplots show quartiles, median, whiskers, and possible outliers.\\\bottomrule
+\end{tabularx}
+\sub{Describe or compare with SOCV}
+\textbf{Shape.} Count peaks and look for a longer tail. A right-skewed distribution has a long tail toward larger values. \textbf{Outliers.} Give the values or say whether any stand out. \textbf{Center.} Give a typical value. \textbf{Variability.} Quantify spread and include units. For a comparison, refer to both groups in the same sentence.
+\textbf{Choose your summary.} For skew or outliers, use the median and IQR because they resist extreme values. For roughly symmetric data without strong outliers, use the mean and SD. The mean is $\sum x_i/n$. Sample SD is $\sqrt{\sum(x_i-\bar x)^2/(n-1)}$, in the original units.
+\sub{Worked example \enspace A longer commute}
+Sorted times in minutes are $8,9,10,11,12,13,14,15,30$. The median is 12. Using the medians of the lower and upper halves gives $Q_1=9.5$ and $Q_3=14.5$. Thus $\mathrm{IQR}=5$ minutes and range $=30-8=22$ minutes.
+\[
+ \text{Lower fence}=9.5-1.5(5)=2,\qquad
+ \text{upper fence}=14.5+1.5(5)=22.
+\]
+The 30-minute commute falls above 22. A modified boxplot marks 30 separately, with whiskers ending at 8 and 15. The middle half spans 9.5 to 14.5 minutes.
+\begin{center}\begin{tikzpicture}[x=.19in,y=.31in,font=\sffamily\scriptsize]
+\draw[muted,->] (6,0)--(32,0);
+\foreach \x in {8,12,16,20,24,28,30}{\draw (\x,0)--(\x,-.15) node[below]{\x};}
+\draw[teal,thick] (8,1)--(9.5,1) (14.5,1)--(15,1) (8,.7)--(8,1.3) (15,.7)--(15,1.3);
+\draw[teal,fill=pale,thick] (9.5,.55) rectangle (14.5,1.45);
+\draw[teal,thick] (12,.55)--(12,1.45);
+\fill[teal] (30,1) circle (2pt);
+\node[above] at (30,1.05){outlier};
+\node[below] at (19,-.65){Commute time (minutes)};
+\end{tikzpicture}\end{center}
+\callout{When a graph gives intervals}{In a histogram, add bin counts until you reach the 25th or 75th percentile. You can identify the bin that holds each quartile. Exact quartiles generally require the individual values.}
+\newpage
+\pagehead{u1b}{Compare positions and change units}{UNIT 1 \quad / \quad LESSONS 1.6–1.8}
+\sub{Three ways to describe the same score}
+A raw value tells you the measurement. Its \textbf{percentile} tells you what percentage of observations are at or below it (the convention in your class guide). Its \textbf{standardized score} tells you how far it lies from the mean in SD units.
+\[
+ z=\frac{x-\mu}{\sigma},\qquad x=\mu+z\sigma .
+\]
+Use $\bar x$ and $s$ for a sample. A negative $z$ is below the mean. You can compute a $z$-score for a skewed distribution. Converting it to a percentile with a normal table requires a suitable normal model.
+\sub{From the earlier guide \enspace Match the berry weights}
+Strawberries average 15 g with SD 1.67 g. Raspberries average 4.5 g with SD 0.5 g. What raspberry is as heavy \emph{relative to its group} as a 17.5 g strawberry?
+\[
+ z_{\rm strawberry}=\frac{17.5-15}{1.67}\approx1.497,\qquad
+ x_{\rm raspberry}=4.5+1.497(0.5)\approx5.25\text{ g}.
+\]
+Both fruits are about 1.50 SDs above their own group mean.
+\sub{What happens when every value changes?}
+For $Y=a+bX$, the mean becomes $a+b\bar x$ and SD becomes $|b|s$. The IQR and range also scale by $|b|$. A positive multiplier preserves ranks and $z$-scores. A negative multiplier reverses ranks and flips the signs of $z$-scores.
+\textbf{Taxi example from the guide.} A fare is \$5 plus \$3.25 per mile. Distances have mean 6.75 and SD 6.61 miles. Mean fare $=5+3.25(6.75)=\$26.94$. SD of fares $=3.25(6.61)=\$21.48$. The \$5 fee moves every fare equally, so it contributes zero spread.
+\sub{Quick check \enspace Can range stay fixed while SD rises?}
+In the earlier guide the data were $13,23,10,3,16,5,7$, with mean 11. Adding 21 leaves the range at $23-3=20$, but sample SD increases from about 6.95 to 7.34. Range only uses the endpoints. SD uses every distance from the new mean.
+\callout{A comparison sentence you can adapt}{“Group A had a higher median commute (18 vs. 12 minutes), but Group B's middle half was more spread out (IQR 8 vs. 5 minutes).” Include the direction, the numbers, and what was measured.}
+\newpage
+\pagehead{u2}{Choose a sample and diagnose bias}{UNIT 2 \quad / \quad LESSONS 2.1–2.4}
+A \textbf{population} is the full group you want to learn about. A \textbf{sample} is the group measured. A census attempts to measure everyone in the population. Identify who is actually on the list used to select the sample.
+\sub{Four ways to select a probability sample}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+\textbf{Method} & \textbf{What you actually do}\\\midrule
+Simple random sample & Label everyone. Use a random number generator to choose $n$ distinct labels. Every possible group of size $n$ must have the same chance.\\
+Stratified sample & Divide the population into groups relevant to the outcome. Take an SRS from \emph{every} group. This can reduce variability when members within a group are similar.\\
+Cluster sample & Randomly select some whole groups, such as classrooms, and survey everyone in those selected groups. Efficient when members are easy to reach together.\\
+Systematic sample & Choose a random starting position among the first $k$ on a list, then take every $k$th person. Check for a repeating pattern that matches the interval.\\\bottomrule
+\end{tabularx}
+\textbf{Restaurant example from the earlier guide.} To select 20 employees proportionally from 120 hourly staff and 30 managers, choose $(120/150)20=16$ hourly staff and $(30/150)20=4$ managers. Use separate random draws within the two lists.
+\sub{Explain how the estimate gets pushed off target}
+\textbf{Undercoverage} leaves a group poorly represented in the sampling process. \textbf{Nonresponse} occurs when selected people do not answer. \textbf{Voluntary response} lets people opt in. A \textbf{convenience sample} selects whoever is easy to reach. \textbf{Response bias} changes the answers people give, for example through leading wording.
+\callout{Worked bias explanation}{A student surveys the school parking lot about driving to school. Bus riders and walkers have little chance of selection. Since they are less likely to drive, the survey will probably overestimate the percentage of students who drive.}
+\textbf{Why this earns credit.} Identify who is affected, how their answers likely differ, and which direction the estimate moves. A larger sample can reduce random variation while preserving the same selection bias.
+\newpage
+\pagehead{u2b}{Design an experiment and state its scope}{UNIT 2 \quad / \quad LESSONS 2.5–2.9}
+An \textbf{observational study} records what people already do. A prospective study follows them forward. A retrospective study looks back at records or past events. An \textbf{experiment} assigns a treatment and measures a response. The explanatory variable is the suspected influence. The response variable is the outcome measured.
+\textbf{Confounding.} Suppose students who take an optional review class earn higher scores. Prior preparation could affect both enrollment and scores. The observed score difference mixes the possible effects of preparation and the class.
+\sub{From the earlier guide \enspace The 180-student review study}
+Label the 180 students 1–180. Randomly choose 90 distinct labels for the teacher's review sheet. The other 90 prepare on their own. Give both groups equal study time and the same test under the same conditions. Compare their mean scores.
+\textbf{Why the steps matter.} The comparison group supplies a baseline. Random assignment helps balance confounders. Control keeps other conditions alike. Replication across many students reduces chance variation in the comparison.
+\textbf{Blocks and pairs.} If prior grades predict scores, form blocks by grade and randomize treatments within each block. Matched pairs use similar pairs with a random assignment within each pair, or one person taking both treatments in random order. Analyze within-pair differences.
+\textbf{Blinding.} A placebo resembles an active treatment. Blinding participants or evaluators reduces expectation effects. In double-blind studies, both participants and those assessing outcomes are unaware of assignments.
+\sub{Two questions decide what you can conclude}
+\begin{tabularx}{\linewidth}{@{}llX@{}}\toprule
+\textbf{Random sample?} & \textbf{Random assignment?} & \textbf{Scope supported by design}\\\midrule
+Yes & Yes & Generalize to the sampled population. A convincing difference can support causation.\\
+Yes & No & Generalize the association to the sampled population. Confounding can explain it.\\
+No & Yes & A convincing difference can support causation for the study participants.\\
+No & No & Describe the observed association among the people studied.\\\bottomrule
+\end{tabularx}
+\callout{How the simulation fits}{Assume the treatment has no effect. Shuffle treatment labels according to the original random assignment, then recompute the difference. The fraction of repetitions at least as extreme in the tested direction estimates how surprising the observed difference is under that assumption.}
+\newpage
+\pagehead{u3}{Read the event before calculating}{UNIT 3 \quad / \quad LESSONS 3.1, 3.3–3.5}
+Probability describes the long-run proportion of repetitions in which an event occurs. The \textbf{Law of Large Numbers} says the observed proportion tends to settle near the true probability as independent trials accumulate. Yesterday's streak leaves today's probability unchanged. A probability model lists possible outcomes with probabilities between 0 and 1 that sum to 1.
+\sub{From the earlier guide \enspace The AP-class table}
+Choose one of these 116 students at random. Let $A$ mean the student takes an AP class and $Y$ mean the student procrastinates often.
+\begin{center}\begin{tabular}{@{}lrrr@{}}\toprule
+ & AP & No AP & Total\\\midrule
+Often & 58 & 24 & 82\\
+Less often & 12 & 22 & 34\\\midrule
+Total & 70 & 46 & 116\\\bottomrule\end{tabular}\end{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+\textbf{Question wording} & \textbf{Translate it}\\\midrule
+Both $A$ and $Y$ & Use the overlap. $P(A\cap Y)=58/116=0.500$.\\
+Either $A$ or $Y$ & Count each student once. $P(A\cup Y)=(70+82-58)/116=0.810$.\\
+$Y$ given $A$ & Restrict the group to AP students. $P(Y\mid A)=58/70=0.829$.\\
+Neither & Use the opposite of the union. $1-94/116=22/116=0.190$.\\\bottomrule
+\end{tabularx}
+\sub{Can knowing one event change the probability of the other?}
+Compare $P(Y\mid A)=58/70$ with $P(Y)=82/116$. They differ, so the events are dependent. To compare the two groups directly, frequent procrastination was more common among AP students (82.9\%) than among the other students ($24/46=52.2\%$).
+\callout{Independence and mutual exclusivity}{Independent events satisfy $P(A\cap B)=P(A)P(B)$. Mutually exclusive events have zero overlap. For two positive-probability events with zero overlap, knowing one occurred makes the other impossible.}
+\textbf{Sample-space check.} For two fair dice, the 36 ordered pairs are equally likely. The sums 2 through 12 have different numbers of pairs, so counting favorable sums out of 11 would give incorrect probabilities.
+\newpage
+\pagehead{u3b}{Work through a tree or simulation}{UNIT 3 \quad / \quad LESSONS 3.2 AND 3.6}
+\sub{A tree tracks what has already happened}
+Use $P(A\cap B)=P(A)P(B\mid A)$. Multiply along a path and add separate paths that lead to the desired result. Without replacement, update the counts. With 9 A tiles in a bag of 100, $P(\text{two A's})=(9/100)(8/99)$.
+\textbf{From the earlier guide.} In the class flu-test example, 22\% of patients have flu. Among those with flu, 96.3\% test positive. Among those without flu, 2.6\% test positive.
+\begin{center}
+\begin{tikzpicture}[x=1in,y=.42in,every node/.style={font=\sffamily\small},line width=.7pt,draw=teal]
+\node (s) at (0,0){Patient};\node (f) at (1.55,1){Flu (0.22)};\node (n) at (1.55,-1){No flu (0.78)};
+\node[anchor=west] (p) at (3,1.65){Positive (0.963)};\node[anchor=west] (m) at (3,.45){Negative (0.037)};
+\node[anchor=west] (q) at (3,-.45){Positive (0.026)};\node[anchor=west] (k) at (3,-1.65){Negative (0.974)};
+\draw (s)--(f) (s)--(n) (f)--(p.west) (f)--(m.west) (n)--(q.west) (n)--(k.west);
+\end{tikzpicture}\end{center}
+$P(+)=0.22(0.963)+0.78(0.026)=0.23214$. Given a positive result, $P(\text{flu}\mid +)=0.22(0.963)/0.23214\approx0.913$. The denominator includes everyone who tested positive.
+\textbf{At least one.} For four independent patients from this model, $P(\text{at least one positive})=1-(1-0.23214)^4\approx0.6524$.
+\sub{Write a simulation someone else could run}
+A website claims half of students skip breakfast. In a random sample of 42, only 12 skipped. Is there evidence that the true proportion is lower?
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Let heads represent skipping. Use a fair coin to model the claimed 50\%.
+\item Flip independently 42 times for one sample. Record the number of heads.
+\item Repeat the entire sample 1,000 times. Count trials with \textbf{12 or fewer} heads.
+\item Divide that count by 1,000. Each simulated trial contributes one sample count.
+\end{enumerate}
+\callout{How to interpret a small tail probability}{In the class wheel example, 4 of 100 fair-wheel simulations gave 10 or more Bankrupts in 50 spins. The estimated probability is 0.04 assuming fairness. At the class's 5\% cutoff, this supports the claim that Bankrupt occurs more often than the fair-wheel model predicts.}
+\newpage
+\pagehead{u4}{Model a random variable}{UNIT 4 \quad / \quad LESSONS 4.1, 4.2 AND 4.5}
+Define the variable and its units first. A \textbf{discrete} variable has countable possible values. Add the probabilities of values satisfying the event. A \textbf{continuous} variable can take any value in an interval. Its probability is area under a density curve.
+\sub{Class example \enspace A starting wage and a raise}
+\begin{center}\begin{tabular}{@{}lrrr@{}}\toprule
+Starting wage $X$ (dollars per hour) & 9 & 12 & 15\\
+Probability & 0.30 & 0.45 & 0.25\\\bottomrule\end{tabular}\end{center}
+Weight each outcome by its probability. The mean is the long-run average across many employees. It can fall between possible wages.
+\[
+\begin{aligned}
+\mu_X &=\sum xP(X=x)=9(0.30)+12(0.45)+15(0.25)=11.85,\\
+\sigma_X^2 &=\sum(x-\mu_X)^2P(X=x)\\
+&=(9-11.85)^2(0.30)+(12-11.85)^2(0.45)+(15-11.85)^2(0.25)\\
+&=4.9275,\qquad \sigma_X\approx2.22\text{ dollars per hour}.
+\end{aligned}
+\]
+The independent raise $Y$ is \$1 with probability 0.70 or \$3 with probability 0.30. Its mean is \$1.60 and variance is 0.84. For the new wage $X+Y$, the mean is $\$13.45$ and SD is $\sqrt{4.9275+0.84}\approx\$2.40$ per hour.
+\sub{Adding, subtracting, or scaling}
+Means follow the arithmetic in the question: $E(X-Y)=\mu_X-\mu_Y$. For independent variables, $\operatorname{Var}(X-Y)=\sigma_X^2+\sigma_Y^2$, just as for a sum. Subtracting two uncertain measurements still adds uncertainty.
+\textbf{Two orders versus twice one order.} If two independent order totals each have SD \$4, the SD of their sum is $\sqrt{16+16}\approx\$5.66$. Doubling the price of a single order gives SD $2(\$4)=\$8$.
+\sub{Uniform probability from a rectangle}
+Suppose a wait is uniform from 0 to 20 minutes. The density height is $1/20$ so the total area is 1. $P(5<X<12)=(12-5)/20=0.35$. The 80th percentile is $0+0.80(20)=16$ minutes. For a continuous variable, a single point has zero area, so including an endpoint leaves the probability unchanged.
+\newpage
+\pagehead{u4normal}{Use a normal curve in either direction}{UNIT 4 \quad / \quad LESSONS 4.3, 4.4 AND 4.4B}
+A normal curve is symmetric and unimodal. Its mean and median coincide. About 68\%, 95\%, and 99.7\% of values fall within 1, 2, and 3 SDs of the mean, respectively. That leaves about 2.5\% beyond two SDs on the right.
+\sub{Known value \enspace Find an area}
+In your annotated song-length example, song lengths are modeled as normal with mean 220 seconds and SD 26 seconds. What proportion last longer than 260 seconds?
+\begin{center}
+\begin{tikzpicture}[x=.69in,y=1.0in]
+\fill[teal!32] (1.538,0)--plot[domain=1.538:3.45,samples=55](\x,{exp(-\x*\x/2)})--(3.45,0)--cycle;
+\draw[teal,very thick] plot[domain=-3.45:3.45,samples=100](\x,{exp(-\x*\x/2)});
+\draw[muted](-3.5,0)--(3.5,0);
+\draw[dashed,muted](0,0)--(0,1);\draw[teal](1.538,0)--(1.538,.306);
+\node[below,font=\sffamily\small] at (0,0){220 s};\node[below,font=\sffamily\small]at(1.538,0){260 s};
+\node[anchor=west,font=\sffamily\small,text=teal]at(1.9,.5){about 6.2\%};\draw[->,teal](2.2,.43)--(1.95,.10);
+\end{tikzpicture}\end{center}
+$z=(260-220)/26=1.5385$. Shade the right tail. With full precision, $P(X>260)=P(Z>1.5385)\approx0.0620$. About 6.2\% of songs in this model exceed 260 seconds.
+\sub{Known area \enspace Find a cutoff}
+To reach the longest 10\%, the area to the \emph{left} of the cutoff must be 0.90. The 90th-percentile standard score is $z\approx1.2816$, so the cutoff is $220+1.2816(26)\approx253.3$ seconds.
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+\textbf{Calculator task} & \textbf{TI-style entry}\\\midrule
+Area between $a$ and $b$ & \texttt{normalcdf(lower, upper, mean, SD)}. For the right tail above 260, enter \texttt{normalcdf(260,1E99,220,26)}.\\
+Cutoff from area & \texttt{invNorm(left area, mean, SD)} using the left-tail setting. For the longest 10\%, enter \texttt{invNorm(.90,220,26)}.\\\bottomrule
+\end{tabularx}
+\callout{What to show on the test}{Follow the 4.4B notes. Sketch and shade the region, label the mean and cutoff(s), and calculate a $z$-score for each finite boundary. Keep extra digits until the final probability.}
+\newpage
+\pagehead{u4bin}{Recognize a binomial count}{UNIT 4 \quad / \quad LESSONS 4.6–4.8}
+Let $X$ count successes. Check \textbf{BINS}: \textbf{B}inary outcome per trial, \textbf{I}ndependent trials, fixed \textbf{N}umber of trials, and the \textbf{S}ame success probability $p$. Then
+\[
+ P(X=k)=\binom nk p^k(1-p)^{n-k},\qquad
+ \mu_X=np,\qquad \sigma_X=\sqrt{np(1-p)}.
+\]
+\sub{Class example \enspace Five penalty kicks}
+Assume five independent kicks with a 0.70 chance of scoring on each. There are five possible positions for the single miss when exactly four kicks score.
+\[
+ P(X=4)=\binom54(0.70)^4(0.30)=0.36015.
+\]
+“At least four” also includes five: $P(X\ge4)=0.36015+0.70^5=0.52822$. Over many five-kick sets, the mean is 3.5 goals per set. The SD is about 1.02 goals.
+\sub{Translate the cutoff before using your calculator}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+\textbf{Event} & \textbf{TI-style calculation}\\\midrule
+Exactly $k$ & \texttt{binompdf(n,p,k)}\\
+At most $k$ / fewer than $k$ & \texttt{binomcdf(n,p,k)} \quad / \quad \texttt{binomcdf(n,p,k-1)}\\
+At least $k$ / more than $k$ & \texttt{1-binomcdf(n,p,k-1)} \quad / \quad \texttt{1-binomcdf(n,p,k)}\\\bottomrule
+\end{tabularx}
+\sub{Class example \enspace A handful of green Skittles}
+Of 10,000 candies, 20\% are green. Take 100 at random without replacement. The draws are dependent, but $100\le0.10(10{,}000)$, so the binomial model is a good approximation. Its mean is 20 green candies and its SD is 4.
+\textbf{Binomial calculation.} $P(X\le11)\approx\texttt{binomcdf(100,.20,11)}=0.01257$.
+\textbf{Normal approximation.} Both $np=20$ and $n(1-p)=80$ are at least 10. For the count, a continuity correction puts the upper edge of 11 at 11.5. The normal area below 11.5 is about 0.0168. If the prompt requests a binomial result, use the binomial calculation.
+\callout{Two checks with different jobs}{The 10\% condition ($n\le0.10N$) lets us treat a small random sample from a finite population as approximately independent. Large Counts ($np\ge10$ and $n(1-p)\ge10$) supports a normal approximation to a count or proportion.}
+\newpage
+\pagehead{u5}{What varies from sample to sample?}{UNIT 5 \quad / \quad LESSONS 5.1–5.3, 5.5 AND 5.6}
+\textbf{Class example.} In the district's 253 AP scores, the population mean is 3.11. Each student contributes one score to the population distribution. Draw a random sample of 10 and plot its 10 scores: that is one sample distribution. Take the mean of each possible size-10 sample: the distribution of those means is a \textbf{sampling distribution}. Each dot on its simulated version represents one sample mean.
+\textbf{Parameter or statistic?} $p$ and $\mu$ describe a population and stay fixed across samples. $\hat p$ and $\bar x$ describe samples and can vary. An unbiased statistic's sampling distribution is centered at the true parameter. A smaller SD means more precision. Quadrupling $n$ halves the SD under the usual independence conditions.
+\sub{One sample \enspace Describe shape, center, and spread}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
+ & \textbf{Sample proportion $\hat p=X/n$} & \textbf{Sample mean $\bar x$}\\\midrule
+Outcome & Categorical (success/failure) & Quantitative measurement\\
+Center & $p$ & $\mu$\\
+SD & $\sqrt{p(1-p)/n}$ & $\sigma/\sqrt n$\\
+Normal shape & Check $np\ge10$ and $n(1-p)\ge10$. & Normal population, or large enough $n$ by the Central Limit Theorem.\\\bottomrule
+\end{tabularx}
+For these SD formulas, use independent observations. For a random sample without replacement, check the 10\% condition. For means, your class uses $n\ge30$ as a rule of thumb. Severe skew or extreme outliers can require larger samples.
+\sub{Class example \enspace The fraction of orange candy}
+A bag of 1,000 candies is 40\% orange. Choose 50 at random. The sample is 5\% of the bag. Expected counts are $50(0.4)=20$ orange and $50(0.6)=30$ other, so the distribution of $\hat p$ is approximately normal. Its center is 0.40 and SD is $\sqrt{0.4(0.6)/50}\approx0.0693$. Across many samples of 50, the sample percentage typically differs from 40\% by about 6.9 percentage points.
+\sub{Compare with a mean}
+Suppose individual bottle fills are normal with mean 500 mL and SD 12 mL. For 36 independent bottles, the mean fill has SD $12/\sqrt{36}=2$ mL. Thus $P(\bar X<497)=P(Z<(497-500)/2)=0.0668$. For \emph{one bottle}, the denominator would be 12 mL.
+\callout{What the Central Limit Theorem changes}{As sample size grows, the distribution of sample means approaches a normal shape under the usual independent-sampling conditions with finite variance. The measurements in the population keep their original shape.}
+\newpage
+\pagehead{u5diff}{Compare two independent samples}{UNIT 5 \quad / \quad LESSONS 5.4 AND 5.7}
+Write the subtraction order first. A positive value of “A minus B” means A's statistic is larger. The center follows that order. The two variance terms add because the two samples are independent.
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
+\textbf{Statistic} & \textbf{Center} & \textbf{SD}\\\midrule
+$\hat p_1-\hat p_2$ & $p_1-p_2$ & $\sqrt{\dfrac{p_1(1-p_1)}{n_1}+\dfrac{p_2(1-p_2)}{n_2}}$\\[8pt]
+$\bar x_1-\bar x_2$ & $\mu_1-\mu_2$ & $\sqrt{\dfrac{\sigma_1^2}{n_1}+\dfrac{\sigma_2^2}{n_2}}$\\\bottomrule
+\end{tabularx}
+\sub{Two proportions \enspace What if the samples reverse the ranking?}
+Suppose 40\% of Brand A's candies and 25\% of Brand B's are orange. Draw independent random samples of 100 from each large population (at least 1,000 each). Define $D=\hat p_A-\hat p_B$. Both samples meet the 10\% condition. The four expected counts are 40, 60, 25, and 75, all at least 10, so $D$ is approximately normal.
+\[
+ \mu_D=0.40-0.25=0.15,\qquad
+ \sigma_D=\sqrt{0.40(0.60)/100+0.25(0.75)/100}\approx0.06538.
+\]
+If B's sample proportion exceeds A's, then $D<0$. The normal model gives $z=(0-0.15)/0.06538=-2.29$, so $P(D<0)\approx0.011$. A reversal is possible even though A's population proportion is higher.
+\sub{Two means \enspace The class AP-score example}
+East Kentwood has $\mu=4.09$, $\sigma=0.83$, and a left-skewed score distribution. Rival High has $\mu=3.07$, $\sigma=1.12$, and an approximately normal score distribution. For independent random samples of 40 and 20, use $D=\bar X_{\rm EK}-\bar X_{\rm Rival}$. Assume each sample is at most 10\% of its school's population.
+\[
+ \mu_D=4.09-3.07=1.02,\qquad
+ \sigma_D=\sqrt{0.83^2/40+1.12^2/20}\approx0.283\text{ points}.
+\]
+EK's sample is large enough for the class CLT guideline. Rival's population is approximately normal, so even its smaller sample mean is approximately normal. Across repeated samples, the difference in mean scores typically varies by about 0.283 points from the population difference of 1.02 points.
+\callout{Check the design before using these formulas}{If the same students take two tests, their scores are paired. Compute each student's difference and analyze those differences as one quantitative sample.}
+\newpage
+\pagehead{practice}{Mixed practice}{SELF-TEST \quad / \quad QUESTIONS 1–5}
+Try these without your notes. Write the setup and include units. Answers begin on page 15.
+\q{1 \enspace Two sections of the same class}{Section A's quiz scores have median 78 and quartiles 72 and 84. Section B's have median 83 and quartiles 80 and 86. Compare their centers and spreads. A student in A earned 98. Is that a high outlier by the 1.5 IQR rule?}
+\work
+\q{2 \enspace Choosing students}{A school has 600 juniors and 400 seniors. Design a proportionally stratified random sample of 50 from these grades. A counselor suggests posting an open survey link instead. Explain one way that change could bias a survey of college-application stress.}
+\work
+\q{3 \enspace Music during study time}{Sixty volunteers are randomly assigned to study the same chapter in silence or with music. The silence group scores 6 points higher on average. Under a no-effect model, 8 of 1,000 random assignments gave a difference of 6 points or more in favor of silence. Interpret the simulation. What conclusions about cause and population are justified?}
+\work
+\q{4 \enspace Who bikes to school?}{Among 80 students, 30 bike to school, 20 belong to the cycling club, and 12 do both. Find the probability that a randomly chosen student bikes or belongs to the club. Given that the student belongs to the club, find the probability they bike. Are the two events independent? Justify with numbers.}
+\work
+\q{5 \enspace A timed race}{Race times are approximately normal with mean 52 minutes and SD 4 minutes. (a) Estimate the fraction of runners who finish in under 48 minutes. (b) Find the cutoff for the fastest 10\%. Sketch and shade the tail before calculating.}
+\work
+\newpage
+\pagehead{practice2}{Mixed practice}{SELF-TEST \quad / \quad QUESTIONS 6–10}
+For each problem, define the random variable or statistic before you choose a formula.
+\q{6 \enspace A short free-throw drill}{A player takes six independent free throws and makes each with probability 0.75. Find the probability of making at least five. Give the mean and SD of the number made over repeated six-shot drills.}
+\work
+\q{7 \enspace Two deliveries}{Two independent delivery times have means 18 and 14 minutes and SDs 3 and 4 minutes. Find the mean and SD of the first time minus the second. Compare that SD with the SD of twice the first delivery time.}
+\work
+\q{8 \enspace One student or a whole sample?}{A large district's scores have mean 72 and SD 12 and are moderately right-skewed. For a random sample of 64 from 5,000 students, estimate the probability the sample mean exceeds 75. Can you use the same normal calculation for a single student's score? Explain.}
+\work
+\q{9 \enspace Two school elections}{At two schools, the population proportions supporting a policy are 0.60 and 0.50. Independent random samples of 100 are drawn from each school, each with over 1,000 students. Describe the sampling distribution of $\hat p_A-\hat p_B$. Estimate the probability that School B's sample proportion is higher.}
+\work
+\q{10 \enspace A bus rider's wait}{A rider's waiting time is uniform from 0 to 12 minutes. Find the chance a wait exceeds 9 minutes. For two independent mornings, find the chance at least one wait exceeds 9 minutes. If a wait of 9 minutes is reported in seconds, what happens to its $z$-score?}
+\work
+\newpage
+\pagehead{answers}{Worked answers}{CHECK YOUR WORK \quad / \quad QUESTIONS 1–5}
+\q{1 \enspace Compare both groups \hfill \dest{u1}{Review p. 2}}{Section B typically scored higher (median 83 vs. 78 points). Its middle half was less spread out (IQR $86-80=6$ vs. $84-72=12$ points). A's upper fence is $84+1.5(12)=102$. The score 98 is below 102, so it falls within the upper fence.}
+\q{2 \enspace Take a random sample within each grade \hfill \dest{u2}{Review p. 4}}{Juniors make up 60\% of the population and seniors 40\%. Assign IDs by grade and use a random number generator to choose 30 distinct juniors and 20 distinct seniors. An open link invites voluntary response. If students who feel stressed are more likely to respond, the estimate will overstate stress.}
+\q{3 \enspace Connect the tail to the design \hfill \dest{u2b}{Review pp. 5, 7}}{Assuming study conditions have no effect, the estimated chance of a mean difference of 6 points or more favoring silence is $8/1000=0.008$. At a 5\% cutoff, that is convincing evidence that studying in silence improved scores for these volunteers under the study conditions. Random assignment supports the causal claim. Volunteering limits generalization to the wider student population.}
+\q{4 \enspace Read the denominator \hfill \dest{u3}{Review p. 6}}{$P(\text{bike or club})=(30+20-12)/80=38/80=0.475$. Within the club, $P(\text{bike}\mid\text{club})=12/20=0.60$. Overall, $P(\text{bike})=30/80=0.375$. Knowing a student belongs to the club changes the chance they bike, so these events are dependent.}
+\q{5 \enspace Use the lower tail for faster times \hfill \dest{u4normal}{Review p. 9}}{(a) $z=(48-52)/4=-1$. The standard normal area below $-1$ is about 0.1587. About 15.9\% finish in under 48 minutes.}
+(b) A smaller time is faster, so use a \textbf{left-tail area of 0.10}. Its $z$-score is about $-1.2816$. The time cutoff is $52+4(-1.2816)=46.87$ minutes. About 10\% of runners finish at or below it.
+\callout{Two quick ways to catch a wrong answer}{For question 4, “given club” narrows the denominator to 20. For question 5, the fastest 10\% must have a cutoff below the mean. Use these checks before looking at your calculator output.}
+\newpage
+\pagehead{answers2}{Worked answers}{CHECK YOUR WORK \quad / \quad QUESTIONS 6–10}
+\q{6 \enspace Count the successful shots \hfill \dest{u4bin}{Review p. 10}}{Let $X$ count makes. The six trials are binary, independent, and have the same $p=0.75$, so $X$ is binomial. $P(X\ge5)=\binom65(.75)^5(.25)+(.75)^6\approx0.5339$. Mean $=6(.75)=4.5$ makes. SD $=\sqrt{6(.75)(.25)}\approx1.06$ makes.}
+\q{7 \enspace Decide which times vary independently \hfill \dest{u4}{Review p. 8}}{Let $D=T_1-T_2$. Its mean is $18-14=4$ minutes. Independence gives SD $=\sqrt{3^2+4^2}=5$ minutes. For $2T_1$, both copies are the same time, so its SD is $2(3)=6$ minutes.}
+\q{8 \enspace Use the SD of the sample mean \hfill \dest{u5}{Review p. 11}}{The sample is random, $64\le0.10(5000)$, and $n=64$ supports an approximately normal sampling distribution by the CLT. Its center is 72 points and its SD is $12/\sqrt{64}=1.5$ points.}
+$P(\bar X>75)\approx P(Z>(75-72)/1.5)=P(Z>2)\approx0.0228$. About 2.3\% of such samples have a mean above 75. One student's score follows the skewed population distribution. Its mean and SD alone do not determine the area above 75.
+\q{9 \enspace Keep the subtraction order \hfill \dest{u5diff}{Review p. 12}}{Let $D=\hat p_A-\hat p_B$. Independent random samples satisfy the 10\% condition in each school. The four expected counts are 60, 40, 50, and 50, so the shape is approximately normal. Center $=0.60-0.50=0.10$. SD $=\sqrt{.6(.4)/100+.5(.5)/100}=0.07$.}
+B is higher when $D<0$. The normal model gives $P(D<0)\approx P(Z<(0-0.10)/0.07)\approx0.0766$. The 0.10 center represents a 10-percentage-point difference.
+\q{10 \enspace Combine a uniform area and a complement \hfill \dest{u4}{Review pp. 3, 7–8}}{One wait exceeds 9 minutes with probability $(12-9)/12=0.25$. Over two independent mornings, $P(\text{at least one long wait})=1-(0.75)^2=0.4375$. Changing minutes to seconds multiplies the wait, mean, and SD by 60. The factors cancel in $z=(x-\mu)/\sigma$, so its standardized position stays the same.}
+\callout{One last check for free response}{Name the group or random variable. Show the method and substituted values. Finish with a sentence that uses the problem's units and answers what was asked.}
+\end{document}
