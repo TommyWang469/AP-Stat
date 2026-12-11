@@ -22,17 +22,18 @@
 \newcommand{\dest}[2]{\hyperlink{#1}{#2}}
 \newcommand{\pg}[1]{\pageref*{page:#1}}
 \newcommand{\pagerange}[2]{\dest{#1}{\pg{#1}–\pg{#2}}}
+\newcommand{\classbox}[1]{\par\smallskip\begin{center}\includegraphics[page=#1,width=.92\linewidth,height=1.98in,keepaspectratio]{assets/final_review_note_boxes.pdf}\end{center}}
 \begin{document}
 \pagehead{start}{Final exam study guide}{AP STATISTICS \quad / \quad UNITS 1–5}
 \textbf{Start with a question.} What does one value represent? A student's score, the number who passed, and the mean score of a sample all call for different calculations. Use this page to find the method you need.
 \sub{Find your topic}
 \begin{tabularx}{\linewidth}{@{}lXr@{}}\toprule
 \textbf{Unit} & \textbf{What you should be able to do} & \textbf{Pages}\\\midrule
-1 & Describe data, compare distributions, use quartiles and $z$-scores. & \pagerange{cat}{u1b}\\
-2 & Choose a sampling or experimental design and defend a conclusion. & \pagerange{u2}{u2b}\\
-3 & Calculate probabilities from tables and trees. Interpret a simulation. & \pagerange{u3}{u3b}\\
-4 & Find probabilities for a random variable using a table, a normal curve, or a binomial model. & \pagerange{u4}{u4bin}\\
-5 & Describe how a proportion, mean, or difference varies across samples. & \pagerange{u5}{u5diff}\\\bottomrule
+1 & Describe data, compare distributions, use quartiles and $z$-scores. & \pagerange{cat}{oneextras}\\
+2 & Choose a sampling or experimental design and defend a conclusion. & \pagerange{u2}{twoinference}\\
+3 & Calculate probabilities from tables and trees. Interpret a simulation. & \pagerange{u3}{threecondition}\\
+4 & Find probabilities for a random variable using a table, a normal curve, or a binomial model. & \pagerange{u4}{fourchecks}\\
+5 & Describe how a proportion, mean, or difference varies across samples. & \pagerange{u5}{fivedifference}\\\bottomrule
 \end{tabularx}
 \sub{One prompt, three different quantities}
 Suppose 40\% of a large population would vote yes. You choose 100 people at random. Circle what the question actually asks for.
@@ -42,8 +43,8 @@ One person's vote & Will this person vote yes? & $P(\text{yes})=0.40$.\\
 Count $X$ & How many will vote yes? & Binomial count. Center $np=40$ people.\\
 Proportion $\hat p$ & What fraction will vote yes? & $\hat p=X/100$. Center $p=0.40$.\\\bottomrule
 \end{tabularx}
-\callout{A way to use this before the final}{Try the thirteen practice problems on pages \pagerange{practice}{graphquiz} before reading the key. For each miss, write down the decision that changed the answer, then redo the problem from a blank page. Worked answers on pages \pagerange{answers}{graphkey} point back to the relevant lesson.}
-{\small\color{muted}Class sources include our earlier study guides for 1.1–1.8, 2.1–2.9, and 3.1–3.6, plus your notes for 4.1–4.8 (including 4.4B) and 5.1–5.7. The mixed practice is new.}
+\callout{Use the worked lessons and then test yourself}{For each lesson, read the note box and redo the calculation underneath it. Then try the thirteen practice problems on pages \pagerange{practice}{graphquiz} before reading the key. For each miss, write down the decision that changed the answer, then redo the problem from a blank page. Worked answers on pages \pagerange{answers}{graphkey} point back to the relevant lesson.}
+{\small\color{muted}The lesson pages reproduce 31 filled class note boxes and the completed 4.8 notes we made earlier. Lessons 1.4–1.8 use our detailed Unit 1 guide. Lesson 2.8 uses the activity and homework, and 4.4B uses the annotated practice sheet. Jump to the outlier rule on page \dest{outliers}{\pg{outliers}}.}
 \newpage
 \pagehead{cat}{Read a bar graph and a mosaic plot}{UNIT 1 \quad / \quad CATEGORICAL DATA}
 In this example, 40 students report how they get to school. Each student supplies two labels: grade and commute type. Start with the counts.
@@ -107,23 +108,34 @@ Each dot is one student. In the histogram, each bar counts a five-minute interva
 \sub{Describe or compare with SOCV}
 \textbf{Shape.} Count peaks and look for a longer tail. A right-skewed distribution has a long tail toward larger values. \textbf{Outliers.} Give the values or say whether any stand out. \textbf{Center.} Give a typical value. \textbf{Variability.} Quantify spread and include units. For a comparison, refer to both groups in the same sentence.
 \textbf{Choose your summary.} For skew or outliers, use the median and IQR because they resist extreme values. For roughly symmetric data without strong outliers, use the mean and SD. The mean is $\sum x_i/n$. Sample SD is $\sqrt{\sum(x_i-\bar x)^2/(n-1)}$, in the original units.
-\sub{Worked example \enspace A longer commute}
-Sorted times in minutes are $8,9,10,11,12,13,14,15,30$. The median is 12. Using the medians of the lower and upper halves gives $Q_1=9.5$ and $Q_3=14.5$. Thus $\mathrm{IQR}=5$ minutes and range $=30-8=22$ minutes.
+\sub{Write a full description in context}
+For the nine commute times, most trips are 8--15 minutes and a single trip takes 30 minutes, producing a long right tail. The median is 12 minutes and the IQR is 5 minutes. The long commute pulls the mean up to 13.56 minutes. The median and IQR describe the typical student more faithfully here.
+\callout{How do I know whether 30 counts as an outlier?}{The gap makes 30 a candidate. Use the $1.5\times\mathrm{IQR}$ rule on page \dest{outliers}{\pg{outliers}} to check it. An unusually long trip can be a real observation; check its context before deciding whether it should be removed.}
+\newpage
+\pagehead{outliers}{Find outliers from a list of values}{UNIT 1 \quad / \quad LESSON 1.6}
+\callout{The $1.5\times\mathrm{IQR}$ rule}{First find $\mathrm{IQR}=Q_3-Q_1$. The lower fence is $Q_1-1.5(\mathrm{IQR})$ and the upper fence is $Q_3+1.5(\mathrm{IQR})$. A value is flagged if it is \textbf{strictly below} the lower fence or \textbf{strictly above} the upper fence. A value exactly on a fence counts as inside.}
+\sub{Work through the commute data}
+\textbf{1. Sort and split.} The nine times are already in order. The fifth value, 12, is the median. For an odd number of values, your class leaves that middle value out of both halves.
 \[
- \text{Lower fence}=9.5-1.5(5)=2,\qquad
- \text{upper fence}=14.5+1.5(5)=22.
+ \underbrace{8,\;9,\;10,\;11}_{\text{lower half}}
+ \qquad \boxed{12}\qquad
+ \underbrace{13,\;14,\;15,\;30}_{\text{upper half}}
 \]
-The 30-minute commute falls above 22. A modified boxplot marks 30 separately, with whiskers ending at 8 and 15. The middle half spans 9.5 to 14.5 minutes.
-\begin{center}\begin{tikzpicture}[x=.19in,y=.31in,font=\sffamily\scriptsize]
-\draw[muted,->] (6,0)--(32,0);
-\foreach \x in {8,12,16,20,24,28,30}{\draw (\x,0)--(\x,-.15) node[below]{\x};}
-\draw[teal,thick] (8,1)--(9.5,1) (14.5,1)--(15,1) (8,.7)--(8,1.3) (15,.7)--(15,1.3);
-\draw[teal,fill=pale,thick] (9.5,.55) rectangle (14.5,1.45);
-\draw[teal,thick] (12,.55)--(12,1.45);
-\fill[teal] (30,1) circle (2pt);
-\node[above] at (30,1.05){outlier};
-\node[below] at (19,-.65){Commute time (minutes)};
+\textbf{2. Find the middle of each half.} Each half has four numbers, so average its two middle numbers. $Q_1=(9+10)/2=9.5$ and $Q_3=(14+15)/2=14.5$. If the full data set has an even number of values, split it into two equal halves first.
+\par\textbf{3. Build the fences.} The middle half spans $14.5-9.5=5$ minutes. Go $1.5(5)=7.5$ minutes outward from each quartile. Lower fence $=9.5-7.5=2$. Upper fence $=14.5+7.5=22$.
+\par\textbf{4. Check the actual observations.} All times are at least 2. Only 30 exceeds 22. Thus \textbf{30 minutes is the only outlier}. In the modified boxplot, the whiskers end at 8 and 15, the most extreme observations inside the fences.
+\begin{center}\begin{tikzpicture}[x=.177in,y=.28in,font=\sffamily\scriptsize]
+\draw[muted,->] (0,0)--(32,0);
+\foreach \x in {2,8,12,15,22,30}{\draw (\x,0)--(\x,-.15) node[below]{\x};}
+\foreach \x/\lab in {2/Lower fence,22/Upper fence}{\draw[dashed,muted] (\x,0)--(\x,1.65);\node[above] at (\x,1.65){\lab};}
+\draw[teal,thick] (8,.9)--(9.5,.9) (14.5,.9)--(15,.9) (8,.58)--(8,1.22) (15,.58)--(15,1.22);
+\draw[teal,fill=pale,thick] (9.5,.45) rectangle (14.5,1.35);\draw[teal,thick](12,.45)--(12,1.35);
+\fill[teal] (30,.9) circle (2.5pt);\node[above] at (30,1.1){Outlier};
+\node[below] at (15,-.70){Commute time (minutes)};
 \end{tikzpicture}\end{center}
+\textbf{The five-number summary} is $(8,\;9.5,\;12,\;14.5,\;30)$ minutes: minimum, $Q_1$, median, $Q_3$, maximum. The maximum stays 30 even though the upper whisker ends at 15.
+\sub{When your class asks for the two-SD rule}
+For sample data, check for values below $\bar x-2s$ or above $\bar x+2s$ (equivalently $|z|>2$). Here $\bar x\approx13.56$, $s\approx6.58$, and the interval is about $[0.40,26.71]$ minutes. Again 30 is flagged. The two rules can give different results. Use the IQR fences for a modified boxplot.
 \newpage
 \pagehead{u1b}{Compare positions and change units}{UNIT 1 \quad / \quad LESSONS 1.6–1.8}
 \sub{Three ways to describe the same score}
@@ -145,6 +157,46 @@ For $Y=a+bX$, the mean becomes $a+b\bar x$ and SD becomes $|b|s$. The IQR and ra
 \sub{Quick check \enspace Can range stay fixed while SD rises?}
 In the earlier guide the data were $13,23,10,3,16,5,7$, with mean 11. Adding 21 leaves the range at $23-3=20$, but sample SD increases from about 6.95 to 7.34. Range only uses the endpoints. SD uses every distance from the new mean.
 \callout{A comparison sentence you can adapt}{“Group A had a higher median commute (18 vs. 12 minutes), but Group B's middle half was more spread out (IQR 8 vs. 5 minutes).” Include the direction, the numbers, and what was measured.}
+\newpage
+\pagehead{onecat}{Read the data behind a percentage}{UNIT 1 \quad / \quad LESSON 1.1–1.2}
+\classbox{1}
+\textbf{1.1 · Individuals and variables}\par
+A school wants to know whether students who walk have shorter commutes. One row represents one student. Grade and commute type are categories. Minutes traveled is quantitative. Tracking next month's trips is prospective; using last year's attendance and trip records is retrospective.
+\classbox{2}
+\textbf{1.2 · Which total goes in the denominator?}\par
+Using the 40 students on page \pg{cat}, the marginal proportion who walk is $15/40$. The joint proportion who are seniors and walk is $6/40$. The conditional proportion who walk given that they are seniors is $6/10$. A pie slice shows a share of a whole. For a frequency bar graph, start the count axis at zero; enlarging a picture in both dimensions can exaggerate a difference.
+\newpage
+\pagehead{onerepresent}{Compare groups and read exact data}{UNIT 1 \quad / \quad LESSON 1.3–1.4}
+\classbox{3}
+\textbf{1.3 · Recognize an association}\par
+Compare the same outcome within each group. On page \pg{cat}, the 30\% walking rate among juniors and the 60\% rate among seniors show an association in this sample. A side-by-side bar graph could show those rates on a common scale. Segmented bars show all outcomes within each grade; a mosaic also shows group size.
+\sub{1.4 · Stem-and-leaf display}
+The commute times on page \pg{u1} can also be written as stems and leaves. The stem is the tens digit and each leaf is a ones digit. Keep repeated leaves when values repeat.
+\begin{center}\begin{tabular}{r|l}
+Stem & Leaves\\\hline
+0 & $8\;9$\\
+1 & $0\;1\;2\;3\;4\;5$\\
+2 & \\
+3 & 0
+\end{tabular}\qquad Key: $1\mid4=14$ minutes\end{center}
+The empty stem at 2 shows the gap in the twenties. A histogram groups times into bins, so it can identify the bin holding a quartile even when it cannot give the exact quartile.
+\newpage
+\pagehead{oneextras}{Measure center and spread by hand}{UNIT 1 \quad / \quad LESSONS 1.4–1.8}
+\sub{1.4 \enspace Read the shape, including what a display hides}
+The long tail names the skew. For a typical single-peaked right-skewed distribution, high values pull the mean above the median. With left skew the mean is usually lower. Also look for gaps, clusters, and multiple peaks. A boxplot partitions the ordered data into approximate quarters; a long section means those observations cover a wider interval. Ties can affect the exact percentage strictly above a quartile.
+\sub{1.5 \enspace Why the mean and SD change}
+For $2,4,4,6$ hours, the mean and median are both 4 hours. Deviations from the mean are $-2,0,0,2$. Their sum is zero, so SD uses \emph{squared} distances. For a sample, divide the sum of squares by $n-1$.
+\[
+ s^2=\frac{4+0+0+4}{3}=\frac83\text{ hours}^2,\qquad
+ s=\sqrt{8/3}\approx1.63\text{ hours}.
+\]
+The observations typically differ from their mean by about 1.63 hours. SD is zero when all values are identical. For an entire population, the variance formula uses $N$ in the denominator. In a frequency table, find the mean by multiplying each value by its frequency, adding those products, and dividing by the total frequency.
+\sub{1.6 \enspace Try both ends of the outlier rule}
+Given $Q_1=10$ and $Q_3=14$, decide which of the observed values $3,4,19,20,21$ are outliers. \textbf{Check:} $\mathrm{IQR}=4$, so the fences are $10-6=4$ and $14+6=20$. The low outlier is 3 and the high outlier is 21. Both 4 and 20 can be whisker endpoints.
+\sub{1.7 \enspace Count a percentile}
+In the nine commute times, seven are at or below 14 minutes. By the class convention, 14 minutes is at about the $100(7/9)=77.8$th percentile. A $z$-score answers a different question: $(14-13.56)/6.58\approx0.07$, so 14 is only about 0.07 SD above the mean.
+\sub{1.8 \enspace Track the units}
+Under $Y=a+bX$, the median becomes $a+b\,\mathrm{median}(X)$, SD becomes $|b|s$, and variance becomes $b^2s^2$. A positive multiplier also preserves percentile ranks and IQR-outlier status. If a time in minutes becomes seconds, the IQR is 60 times as large and the variance is $60^2$ times as large. Standardizing to $z$ gives mean 0 and SD 1 for data with positive SD.
 \newpage
 \pagehead{u2}{Choose a sample and diagnose bias}{UNIT 2 \quad / \quad LESSONS 2.1–2.4}
 A \textbf{population} is the full group you want to learn about. A \textbf{sample} is the group measured. A census attempts to measure everyone in the population. Identify who is actually on the list used to select the sample.
@@ -190,6 +242,40 @@ No & Yes & A convincing difference can support causation for the study participa
 No & No & Describe the observed association among the people studied.\\\bottomrule
 \end{tabularx}
 \callout{How the simulation fits}{Assume the treatment has no effect. Shuffle treatment labels according to the original random assignment, then recompute the difference. The fraction of repetitions at least as extreme in the tested direction estimates how surprising the observed difference is under that assumption.}
+\newpage
+\pagehead{twosample}{How to write a sampling procedure}{UNIT 2 \quad / \quad LESSON 2.1–2.2}
+\classbox{4}
+\textbf{2.1 · Label, randomize, select}\par
+To sample 8 of 75 students, label them 01–75. Read random digits two at a time. Keep 01–75, skip 00, 76–99, and repeats, and stop at eight different labels. Every group of eight has an equal chance.
+\classbox{5}
+\textbf{2.2 · Representation and variability}\par
+If the 75 students include 45 juniors and 30 seniors, a proportional sample of 10 needs 6 juniors and 4 seniors. Draw randomly within each grade. Stratifying helps precision when members within a grade tend to give similar answers and the grades differ.
+\newpage
+\pagehead{twobias}{Diagnose how a survey went wrong}{UNIT 2 \quad / \quad LESSON 2.3–2.4}
+\classbox{6}
+\textbf{2.3 · Randomize the right step}\par
+For a systematic sample of 20 from a list of 200, randomly choose a start from 1–10. If it is 7, select 7, 17, 27, and so on through 197. For clusters, randomly choose intact groups and survey everyone in them. Ideally each cluster contains a mix of people.
+\classbox{7}
+\textbf{2.4 · Selection, response, and direction}\par
+A landline-only list leaves cell-only households undercovered. A selected person who declines is a nonrespondent. A respondent who understates screen time produces response bias. Explain the likely direction only when the context supports one.
+\newpage
+\pagehead{twoexperiment}{Name the pieces of an experiment}{UNIT 2 \quad / \quad LESSON 2.5–2.6}
+\classbox{8}
+\textbf{2.5 · Factors, levels, treatments, and units}\par
+A greenhouse varies light (low/high) and fertilizer (none/added). The two factors each have two levels, giving $2\times2=4$ treatment combinations. If each pot receives its own random assignment, the pot is the experimental unit. The response could be plant growth in cm.
+\classbox{9}
+\textbf{2.6 · Design controls and expectations}\par
+Randomly assign several pots to each combination, give all pots equal water, then compare average growth. For a human trial, a placebo can produce a response through expectation. Blind participants or assessors where possible. Describe exactly who knows the assignments.
+\newpage
+\pagehead{twoinference}{From study design to a conclusion}{UNIT 2 \quad / \quad LESSON 2.7–2.9}
+\classbox{10}
+\textbf{2.7 · Choose a design}\par
+Block plants by initial height, then randomly assign treatments within each height group. For matched pairs, match two similar units and randomize within each pair, or have each person try both treatments in random order. Compare the within-pair differences.
+\sub{2.8 · Decide whether chance is a plausible explanation}
+Assume no treatment effect and shuffle labels according to the experimental design. If 8 of 1,000 simulated differences reach or exceed the observed result in the tested direction, the estimated probability is $0.008$. At the 5\% cutoff, this is convincing evidence of a treatment effect. A large tail proportion gives insufficient evidence. This explanation uses the class activity and homework because the saved 2.8 handout has an empty QuickNotes box.
+\classbox{11}
+\textbf{2.9 · State the population you can reach}\par
+A random sample of seniors at one school supports generalizing to that school's seniors. Random assignment separately permits a causal conclusion when the treatment difference is convincing. Establish both parts before making both claims.
 \newpage
 \pagehead{u3}{Read the event before calculating}{UNIT 3 \quad / \quad LESSONS 3.1, 3.3–3.5}
 Probability describes the long-run proportion of repetitions in which an event occurs. The \textbf{Law of Large Numbers} says the observed proportion tends to settle near the true probability as independent trials accumulate. Yesterday's streak leaves today's probability unchanged. A probability model lists possible outcomes with probabilities between 0 and 1 that sum to 1.
@@ -251,6 +337,30 @@ A website claims half of students skip breakfast. In a random sample of 42, only
 \item Divide that count by 1,000. Each simulated trial contributes one sample count.
 \end{enumerate}
 \callout{How to interpret a small tail probability}{In the class wheel example, 4 of 100 fair-wheel simulations gave 10 or more Bankrupts in 50 spins. The estimated probability is 0.04 assuming fairness. At the class's 5\% cutoff, this supports the claim that Bankrupt occurs more often than the fair-wheel model predicts.}
+\newpage
+\pagehead{threechance}{Model repeated trials}{UNIT 3 \quad / \quad LESSON 3.1–3.2}
+\classbox{12}
+\textbf{3.1 · Long-run frequency}\par
+For a 70\% free-throw shooter, the expected number of makes in 20 independent shots is $20(0.70)=14$. A particular set can contain 12, 15, or another count. Missing the last three leaves the next-shot probability at 0.70 under this model.
+\classbox{13}
+\textbf{3.2 · Define one full repetition}\par
+To model those 20 shots, let digits 0–6 mean a make and 7–9 mean a miss. Generate 20 independent digits and record one count. To estimate the chance of 10 or fewer makes, repeat whole 20-shot sets and divide the number of qualifying sets by the number of sets.
+\newpage
+\pagehead{threeevents}{Build an event from outcomes}{UNIT 3 \quad / \quad LESSON 3.3–3.4}
+\classbox{14}
+\textbf{3.3 · Equally likely outcomes and complements}\par
+On a fair six-sided die, let $A$ be “even” and $B$ be “greater than 4.” The sample space is $\{1,2,3,4,5,6\}$. $P(A)=3/6$, $P(B)=2/6$, and $P(B^c)=1-2/6=4/6$.
+\classbox{15}
+\textbf{3.4 · Add events without counting anyone twice}\par
+Only 6 belongs to both sets. Thus $P(A\cup B)=3/6+2/6-1/6=4/6$. You can check by listing the four favorable outcomes: 2, 4, 5, 6. When events cannot occur together, their overlap is zero.
+\newpage
+\pagehead{threecondition}{Change the group, then calculate}{UNIT 3 \quad / \quad LESSON 3.5–3.6}
+\classbox{16}
+\textbf{3.5 · Independence from conditional probabilities}\par
+For the same die, among the outcomes greater than 4 (5 and 6), one is even. Thus $P(A\mid B)=1/2=P(A)$, so these events are independent. They can occur together when 6 is rolled.
+\classbox{17}
+\textbf{3.6 · Multiply down a path}\par
+If a bag has 3 blue and 2 yellow tiles, two draws without replacement give $P(\text{both blue})=(3/5)(2/4)=0.30$. For at least one blue, subtract the all-yellow path from 1: $1-(2/5)(1/4)=0.90$.
 \newpage
 \pagehead{u4}{Model a random variable}{UNIT 4 \quad / \quad LESSONS 4.1, 4.2 AND 4.5}
 Define the variable and its units first. A \textbf{discrete} variable has countable possible values. Add the probabilities of values satisfying the event. A \textbf{continuous} variable can take any value in an interval. Its probability is area under a density curve.
@@ -330,6 +440,40 @@ Of 10,000 candies, 20\% are green. Take 100 at random without replacement. The d
 \textbf{Normal approximation.} Both $np=20$ and $n(1-p)=80$ are at least 10. For the count, a continuity correction puts the upper edge of 11 at 11.5. The normal area below 11.5 is about 0.0168. If the prompt requests a binomial result, use the binomial calculation.
 \callout{Two checks with different jobs}{The 10\% condition ($n\le0.10N$) lets us treat a small random sample from a finite population as approximately independent. Large Counts ($np\ge10$ and $n(1-p)\ge10$) supports a normal approximation to a count or proportion.}
 \newpage
+\pagehead{fourtypes}{Calculate with a probability distribution}{UNIT 4 \quad / \quad LESSON 4.1–4.2}
+\classbox{18}
+\textbf{4.1 · Complete a discrete probability table}\par
+Suppose $X=0,1,2$ with probabilities $0.2,0.5,$ and a missing value. The missing probability is $1-0.2-0.5=0.3$. The mean is $0(0.2)+1(0.5)+2(0.3)=1.1$. The variance is $0.2(0-1.1)^2+0.5(1-1.1)^2+0.3(2-1.1)^2=0.49$, so SD is 0.7.
+\classbox{19}
+\textbf{4.2 · Turn a continuous interval into area}\par
+For a uniform wait from 2 to 10 minutes, the density is $1/(10-2)=1/8$. The probability of a wait between 3 and 5 is width times height, $(5-3)/8=0.25$. A single exact time has zero area.
+\newpage
+\pagehead{fournormal}{Use areas, boundaries, and standard scores}{UNIT 4 \quad / \quad LESSON 4.3–4.4B}
+\classbox{20}
+\textbf{4.3 · Split the empirical-rule bands}\par
+About 95\% lies within two SDs and 68\% within one SD of the mean in a normal model. Between one and two SDs \emph{above} the mean lies about $(95-68)/2=13.5\%$. Each tail beyond three SDs holds about $(100-99.7)/2=0.15\%$.
+\classbox{21}
+\textbf{4.4 / 4.4B · Which direction is the calculation?}\par
+In the lap-time example, the mean is 1.84 min and SD is 0.07 min. The fastest 3\% lie in the left tail. Work backward from $P(Z<z)=0.03$ to $z\approx-1.881$, then $x=1.84-1.881(0.07)\approx1.708$ min. A direct raw-scale calculation is \texttt{invNorm(.03,1.84,.07)}. For a given time, go forward from time to $z$ to area.
+\newpage
+\pagehead{fourcombine}{Combine outcomes or count successes}{UNIT 4 \quad / \quad LESSON 4.5–4.6}
+\classbox{22}
+\textbf{4.5 · Find the distribution of a difference}\par
+Suppose independent normal delivery times have means 18 and 14 minutes and SDs 3 and 4 minutes. Their difference (first minus second) is normal with mean 4 and SD $\sqrt{3^2+4^2}=5$. The first finishes earlier if the difference is negative: $P(Z<(0-4)/5)\approx0.212$.
+\classbox{23}
+\textbf{4.6 · Why the binomial coefficient matters}\par
+Exactly four makes in five kicks can happen in five different orders. $\binom54=5$ counts those orders. In contrast, “keep kicking until the first miss” has a variable number of trials, so the fixed-$n$ binomial count model does not apply.
+\newpage
+\pagehead{fourchecks}{Pick the model and check its conditions}{UNIT 4 \quad / \quad LESSON 4.7–4.8}
+\classbox{24}
+\textbf{4.7 · Calculate and interpret a binomial probability}\par
+Guess on five independent four-choice questions. In Desmos, use \texttt{binomialdist(5,0.25)} and select the cumulative event $X\le1$. On a TI, use \texttt{binomcdf(5,.25,1)}. Both compute $.75^5+5(.25)(.75)^4\approx.6328$. Over many five-question quizzes, the mean is 1.25 correct and SD is about 0.97 correct.
+\classbox{32}
+\sub{4.8 · Work through the two conditions separately}
+For 5 Skittles drawn from 10,000 with 2,000 green, the exact probability of five greens is $(2000/10000)(1999/9999)(1998/9998)(1997/9997)(1996/9996)\approx0.0003187$. The binomial approximation gives $0.20^5=0.00032$. Sampling less than 10\% of the population explains why the answers are close.
+\sub{Is a normal curve appropriate here?}
+For this sample of five, $np=1$ and $n(1-p)=4$: both are below 10. A binomial approximation can be reasonable even when a normal approximation is poor. For the sample of 100 on page \pg{u4bin}, both expected counts pass.
+\newpage
 \pagehead{u5}{What varies from sample to sample?}{UNIT 5 \quad / \quad LESSONS 5.1–5.3, 5.5 AND 5.6}
 \textbf{Class example.} In the district's 253 AP scores, the population mean is 3.11. Each student contributes one score to the population distribution. Draw a random sample of 10 and plot its 10 scores: that is one sample distribution. Take the mean of each possible size-10 sample: the distribution of those means is a \textbf{sampling distribution}. Each dot on its simulated version represents one sample mean.
 \textbf{Parameter or statistic?} $p$ and $\mu$ describe a population and stay fixed across samples. $\hat p$ and $\bar x$ describe samples and can vary. An unbiased statistic's sampling distribution is centered at the true parameter. A smaller SD means more precision. Quadrupling $n$ halves the SD under the usual independence conditions.
@@ -402,6 +546,39 @@ East Kentwood has $\mu=4.09$, $\sigma=0.83$, and a left-skewed score distributio
 EK's sample is large enough for the class CLT guideline. Rival's population is approximately normal, so even its smaller sample mean is approximately normal. Across repeated samples, the difference in mean scores typically varies by about 0.283 points from the population difference of 1.02 points.
 \callout{Check the design before using these formulas}{If the same students take two tests, their scores are paired. Compute each student's difference and analyze those differences as one quantitative sample.}
 \newpage
+\pagehead{fiveestimators}{Describe what an estimator is estimating}{UNIT 5 \quad / \quad LESSON 5.1–5.2}
+\classbox{25}
+\textbf{5.1 · Match statistic to parameter}\par
+Use $\hat p$ to estimate a population proportion $p$, $\bar x$ to estimate a population mean $\mu$, and sample SD $s$ to estimate population SD $\sigma$. If one class contributes one dot showing its average test score, the horizontal axis is measured in score points per sample mean.
+\classbox{26}
+\textbf{5.2 · Separate bias from sample-to-sample spread}\par
+Imagine estimating a true 50\%. Method A gives estimates tightly clustered around 60\%. It is precise but biased upward. Method B gives estimates more widely scattered around 50\%. It has greater variability but is centered correctly. Repeated sampling reveals these properties.
+\newpage
+\pagehead{fiveproportions}{Standardize a sample proportion}{UNIT 5 \quad / \quad LESSON 5.3–5.4}
+\classbox{27}
+\textbf{5.3 · From a proportion to a probability}\par
+If $p=0.40$ and $n=100$ in an independent random sample, the expected counts are 40 and 60. The SD of $\hat p$ is $\sqrt{.4(.6)/100}\approx.0490$. The normal model estimates $P(\hat p>.50)$ using $z=(.50-.40)/.0490\approx2.04$, giving a right-tail area of about .021.
+\classbox{28}
+\textbf{5.4 · Check two proportions}\par
+For two independent groups, check expected successes and failures in \emph{each} group. Subtract population proportions for the center, add the two variance terms, then take a square root for the SD. Subtract in the order defined in the problem, including when you translate the tail event.
+\newpage
+\pagehead{fivemeans}{Standardize a sample mean}{UNIT 5 \quad / \quad LESSON 5.5–5.6}
+\classbox{29}
+\textbf{5.5 · Choose the spread that matches the question}\par
+If individual heights are approximately normal with mean 70 in. and SD 3 in., the mean of 9 independent heights has SD $3/\sqrt9=1$ in. A mean above 72 has $z=2$ and right-tail probability about .023. For one individual, $z=(72-70)/3$ instead.
+\classbox{30}
+\textbf{5.6 · Explain why a normal model works}\par
+For roughly normal populations, even small-sample means can be approximately normal. For a skewed population with finite variance, sufficiently large independent samples give an approximately normal distribution of sample means. Your class uses 30 as a guideline. Check each population separately in a two-mean problem.
+\newpage
+\pagehead{fivedifference}{Carry a two-mean problem to a probability}{UNIT 5 \quad / \quad LESSON 5.7}
+\classbox{31}
+\textbf{5.7 · Decide what a negative difference means}\par
+In the AP-score example on page \pg{u5diff}, define $D$ as East Kentwood's sample mean minus Rival's. The sampling distribution is approximately normal with center 1.02 points and SD 0.28274 points. Rival's sample mean is higher when $D<0$.
+\sub{Write the standardization in one line}
+$z=(0-1.02)/0.28274\approx-3.61$. The left-tail area is about 0.00015. Under the stated populations and sampling conditions, about 0.015\% of such independent sample pairs would put Rival ahead. A positive expected difference makes a reversal rare here.
+\sub{How to choose among all four Unit 5 formulas}
+Ask two questions. Is the response a category (use a proportion) or a measurement (use a mean)? How many independent groups are compared? One group gives $\hat p$ or $\bar x$. Two groups give $\hat p_1-\hat p_2$ or $\bar x_1-\bar x_2$. For paired data, work with each pair's difference and analyze its mean.
+\newpage
 \pagehead{practice}{Mixed practice}{SELF-TEST \quad / \quad QUESTIONS 1–5}
 Try these without your notes. Write the setup and include units. Answers begin on page \dest{answers}{\pg{answers}}.
 \q{1 \enspace Two sections of the same class}{Section A's quiz scores have median 78 and quartiles 72 and 84. Section B's have median 83 and quartiles 80 and 86. Compare their centers and spreads. A student in A earned 98. Is that a high outlier by the 1.5 IQR rule?}
@@ -459,7 +636,7 @@ Students in two grades chose an activity day or a field trip. Read the percentag
 \q{13 \enspace Read intervals}{Each bin includes its left endpoint and excludes its right. How many waits lasted at least 10 minutes? In which bin is the median? Explain what the graph lets you say about its exact value.}
 \newpage
 \pagehead{answers}{Worked answers}{CHECK YOUR WORK \quad / \quad QUESTIONS 1–5}
-\q{1 \enspace Compare both groups \hfill \dest{u1}{Review p. \pg{u1}}}{Section B typically scored higher (median 83 vs. 78 points). Its middle half was less spread out (IQR $86-80=6$ vs. $84-72=12$ points). A's upper fence is $84+1.5(12)=102$. The score 98 is below 102, so it falls within the upper fence.}
+\q{1 \enspace Compare both groups \hfill \dest{outliers}{Review p. \pg{outliers}}}{Section B typically scored higher (median 83 vs. 78 points). Its middle half was less spread out (IQR $86-80=6$ vs. $84-72=12$ points). A's upper fence is $84+1.5(12)=102$. The score 98 is below 102, so it falls within the upper fence.}
 \q{2 \enspace Take a random sample within each grade \hfill \dest{u2}{Review p. \pg{u2}}}{Juniors make up 60\% of the population and seniors 40\%. Assign IDs by grade and use a random number generator to choose 30 distinct juniors and 20 distinct seniors. An open link invites voluntary response. If students who feel stressed are more likely to respond, the estimate will overstate stress.}
 \q{3 \enspace Connect the tail to the design \hfill Review pp. \dest{u2b}{\pg{u2b}}, \dest{u3b}{\pg{u3b}}}{Assuming study conditions have no effect, the estimated chance of a mean difference of 6 points or more favoring silence is $8/1000=0.008$. At a 5\% cutoff, that is convincing evidence that studying in silence improved scores for these volunteers under the study conditions. Random assignment supports the causal claim. Volunteering limits generalization to the wider student population.}
 \q{4 \enspace Read the denominator \hfill \dest{u3}{Review p. \pg{u3}}}{$P(\text{bike or club})=(30+20-12)/80=38/80=0.475$. Within the club, $P(\text{bike}\mid\text{club})=12/20=0.60$. Overall, $P(\text{bike})=30/80=0.375$. Knowing a student belongs to the club changes the chance they bike, so these events are dependent.}
